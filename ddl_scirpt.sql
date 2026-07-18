@@ -1,6 +1,63 @@
 SET DEFINE OFF
 SET SQLBLANKLINES ON
-SET ECHO ON
+SET ECHO OFF
+SET SERVEROUTPUT ON
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('======================================');
+    DBMS_OUTPUT.PUT_LINE('Creating 88 Speedmart tables...');
+    DBMS_OUTPUT.PUT_LINE('======================================');
+END;
+/
+
+DECLARE
+    TYPE t_table_list IS TABLE OF VARCHAR2(30);
+    v_tables t_table_list := t_table_list(
+        'POINT_TRANSACTIONS',
+        'FEEDBACKS',
+        'RETURN_REQUESTS',
+        'DELIVERIES',
+        'ORDERED_ITEMS',
+        'ORDERS',
+        'PURCHASE_ORDER_ITEMS',
+        'PURCHASE_ORDERS',
+        'STOCKS',
+        'ITEMS',
+        'STAFFS',
+        'MYKASIH_BENEFICIARIES',
+        'MEMBER_PROFILES',
+        'DELIVERY_COMPANIES',
+        'VOUCHERS',
+        'SUPPLIERS',
+        'PRODUCT_CATEGORIES',
+        'BRANCHES',
+        'MEMBER_TIERS',
+        'CUSTOMERS'
+    );
+    v_dropped NUMBER := 0;
+BEGIN
+    FOR i IN 1 .. v_tables.COUNT LOOP
+        BEGIN
+            EXECUTE IMMEDIATE
+                'DROP TABLE ' || v_tables(i) || ' CASCADE CONSTRAINTS PURGE';
+            v_dropped := v_dropped + 1;
+        EXCEPTION
+            WHEN OTHERS THEN
+                IF SQLCODE != -942 THEN
+                    DBMS_OUTPUT.PUT_LINE(
+                        'Warning: unable to drop ' || v_tables(i) ||
+                        ' - ' || SQLERRM
+                    );
+                END IF;
+        END;
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Previous project tables dropped: ' || v_dropped);
+    DBMS_OUTPUT.PUT_LINE('Creating project tables...');
+    DBMS_OUTPUT.PUT_LINE('');
+END;
+/
+
 
 CREATE TABLE Customers (
     CustomerID      VARCHAR2(10)                         NOT NULL,
@@ -736,5 +793,63 @@ CREATE TABLE Point_Transactions (
         REFERENCES Vouchers (VoucherID)
 );
 
-PROMPT All 20 tables were submitted to Oracle.
-PROMPT Check the output for any ORA- errors.
+DECLARE
+    TYPE t_table_list IS TABLE OF VARCHAR2(30);
+    v_tables t_table_list := t_table_list(
+        'CUSTOMERS',
+        'MEMBER_TIERS',
+        'BRANCHES',
+        'PRODUCT_CATEGORIES',
+        'SUPPLIERS',
+        'VOUCHERS',
+        'DELIVERY_COMPANIES',
+        'MEMBER_PROFILES',
+        'MYKASIH_BENEFICIARIES',
+        'STAFFS',
+        'ITEMS',
+        'STOCKS',
+        'PURCHASE_ORDERS',
+        'PURCHASE_ORDER_ITEMS',
+        'ORDERS',
+        'ORDERED_ITEMS',
+        'DELIVERIES',
+        'RETURN_REQUESTS',
+        'FEEDBACKS',
+        'POINT_TRANSACTIONS'
+    );
+    v_exists  NUMBER;
+    v_success NUMBER := 0;
+    v_failed  NUMBER := 0;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('');
+    DBMS_OUTPUT.PUT_LINE('============================================================');
+    DBMS_OUTPUT.PUT_LINE('TABLE CREATION SUMMARY');
+    DBMS_OUTPUT.PUT_LINE('============================================================');
+
+    FOR i IN 1 .. v_tables.COUNT LOOP
+        SELECT COUNT(*)
+          INTO v_exists
+          FROM user_tables
+         WHERE table_name = v_tables(i);
+
+        IF v_exists = 1 THEN
+            v_success := v_success + 1;
+        ELSE
+            v_failed := v_failed + 1;
+            DBMS_OUTPUT.PUT_LINE('FAILED: ' || v_tables(i));
+        END IF;
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('------------------------------------------------------------');
+    DBMS_OUTPUT.PUT_LINE('Tables created successfully: ' || v_success);
+    DBMS_OUTPUT.PUT_LINE('Tables failed:               ' || v_failed);
+
+    IF v_failed = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Status: SUCCESS - all 20 tables were created.');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Status: FAILED - review the ORA- errors above.');
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('============================================================');
+END;
+/
