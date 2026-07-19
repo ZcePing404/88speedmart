@@ -55,9 +55,7 @@ def generate_email(name):
     clean_name = "".join(c for c in name if c.isalnum() or c in [' ', '-']).replace(' ', '').lower()
     if not clean_name:
         clean_name = "company"
-    domains = ["com.my", "my", "com"]
-    domain = random.choice(domains)
-    return f"{clean_name}@{domain}"
+    return f"{clean_name}@com.my"
 
 def main():
     # Set the random seed for reproducibility
