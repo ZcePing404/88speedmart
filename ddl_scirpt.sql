@@ -257,7 +257,7 @@ CREATE TABLE Member_Profiles (
 
 CREATE TABLE Mykasih_Beneficiaries (
     MyKasihID           VARCHAR2(10)                         NOT NULL,
-    MonthlyLimitAmount  NUMBER(12,2)    DEFAULT 0            NOT NULL,
+    MonthlyLimitAmount  NUMBER(12,2)    DEFAULT 100            NOT NULL,
     AmountUsed          NUMBER(12,2)    DEFAULT 0            NOT NULL,
     ValidFrom           DATE                                  NOT NULL,
     ValidUntil          DATE                                  NOT NULL,
@@ -458,7 +458,7 @@ CREATE TABLE Orders (
     ContactEmail              VARCHAR2(255),
     FulfillmentType           VARCHAR2(15)                         NOT NULL,
     OrderDateTime             TIMESTAMP       DEFAULT SYSTIMESTAMP NOT NULL,
-    OrderStatus               VARCHAR2(25)    DEFAULT 'PENDING'    NOT NULL,
+    OrderStatus               VARCHAR2(25)    DEFAULT 'UNPAID'     NOT NULL,
     SubtotalAmount            NUMBER(14,2)    DEFAULT 0            NOT NULL,
     VoucherDiscountAmount     NUMBER(14,2)    DEFAULT 0            NOT NULL,
     MyKasihSubsidyTotal       NUMBER(14,2)    DEFAULT 0            NOT NULL,
