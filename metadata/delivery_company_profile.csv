@@ -1,0 +1,11 @@
+DeliveryCompanyID,PerformanceProfile,BaseFee,DistanceFeeRule,ExpectedDuration,FailureProbability,ActiveFrom,InactiveDate
+DC001,Premium & Reliable,10.0,RM 1.00 per km,1,0.01,2023-03-23,
+DC002,Premium & Reliable,10.0,RM 1.00 per km,1,0.01,2023-09-05,
+DC003,Average,6.0,RM 0.80 per km,2,0.05,2023-06-20,
+DC004,Average,6.0,RM 0.80 per km,2,0.05,2023-12-13,
+DC005,Average,6.0,RM 0.80 per km,2,0.05,2023-04-12,
+DC006,Average,6.0,RM 0.80 per km,2,0.05,2023-10-07,
+DC007,Lower-cost & Slower,4.0,RM 0.50 per km,4,0.08,2023-04-24,
+DC008,Lower-cost & Slower,4.0,RM 0.50 per km,4,0.08,2023-02-13,
+DC009,High Failure Rate,5.0,RM 0.70 per km,3,0.25,2023-05-11,2024-11-10
+DC010,Historical,5.0,RM 0.60 per km,3,0.1,2022-01-01,2025-02-20
