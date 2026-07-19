@@ -2,10 +2,12 @@ SET DEFINE OFF
 SET SQLBLANKLINES ON
 SET ECHO OFF
 SET SERVEROUTPUT ON
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('======================================');
-    DBMS_OUTPUT.PUT_LINE('Creating 88 Speedmart tables...');
+    DBMS_OUTPUT.PUT_LINE('Dropping old tables and creating fresh tables...');
     DBMS_OUTPUT.PUT_LINE('======================================');
 END;
 /
@@ -62,7 +64,8 @@ END;
 CREATE TABLE Customers (
     CustomerID      VARCHAR2(10)                         NOT NULL,
     CustomerName    VARCHAR2(100)                        NOT NULL,
-    ICNo            VARCHAR2(20),
+    Gender          VARCHAR2(6)                          NOT NULL,
+    ICNo            VARCHAR2(12),
     PhoneNo         VARCHAR2(20),
     Email           VARCHAR2(255),
     RegisteredDate  DATE            DEFAULT SYSDATE      NOT NULL,
@@ -73,6 +76,22 @@ CREATE TABLE Customers (
         UNIQUE (ICNo),
     CONSTRAINT UQ_Customers_Email
         UNIQUE (Email),
+    CONSTRAINT CK_Customers_Gender
+        CHECK (Gender IN ('MALE', 'FEMALE')),
+    CONSTRAINT CK_Customers_ICNo_Gender
+        CHECK (
+            ICNo IS NULL
+            OR (
+                REGEXP_LIKE(ICNo, '^[0-9]{12}$')
+                AND (
+                    (Gender = 'MALE'
+                     AND SUBSTR(ICNo, -1) IN ('1', '3', '5', '7', '9'))
+                    OR
+                    (Gender = 'FEMALE'
+                     AND SUBSTR(ICNo, -1) IN ('0', '2', '4', '6', '8'))
+                )
+            )
+        ),
     CONSTRAINT CK_Customers_Phone
         CHECK (
             PhoneNo IS NULL
@@ -90,6 +109,7 @@ CREATE TABLE Customers (
     CONSTRAINT CK_Customers_Status
         CHECK (Status IN ('ACTIVE', 'INACTIVE'))
 );
+
 
 
 CREATE TABLE Member_Tiers (
