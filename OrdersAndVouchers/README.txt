@@ -15,3 +15,6 @@ SET mb.AmountUsed = LEAST(
           AND EXTRACT(MONTH FROM o.OrderDateTime) = 6
     ), 0)
 );
+
+CSV Files details
+delivery_plan.csv - Can be used by ShengJie, it is a mock data of the deliveries made, the current version is only in one location but with different pricing due to the variety of KMs according to metadata/delivery_company_profile.csv's DistanceFeeRule. If addition are to be done then orders also will require overhaul.
