@@ -1,4 +1,4 @@
-1. Run vouchers first followed by orders then ordered items
+1. Run vouchers first followed by orders then ordered_items
 
 2. Afterwards run this into SQL to update the mykasih amount used reflected by the changes made by the insert orders statement
 
