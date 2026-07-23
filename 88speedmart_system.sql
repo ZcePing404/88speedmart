@@ -19,41 +19,149 @@ END;
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
-    DBMS_OUTPUT.PUT_LINE('Inserting Member 1 data');
+    DBMS_OUTPUT.PUT_LINE('Inserting Customer data');
     DBMS_OUTPUT.PUT_LINE('==========================================');
 END;
 /
 
-@@insert_script_1.sql
-
--- BEGIN
---     DBMS_OUTPUT.PUT_LINE('==========================================');
---     DBMS_OUTPUT.PUT_LINE('Inserting Member 2 data');
---     DBMS_OUTPUT.PUT_LINE('==========================================');
--- END;
--- /
-
--- @@member2_master_inserts.sql
-
-/*
-BEGIN
-    DBMS_OUTPUT.PUT_LINE('==========================================');
-    DBMS_OUTPUT.PUT_LINE('Inserting Member 3 data');
-    DBMS_OUTPUT.PUT_LINE('==========================================');
-END;
-/
-
-@@member3_master_inserts.sql
+@@ZcePing/customer_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
-    DBMS_OUTPUT.PUT_LINE('Inserting Member 4 data');
+    DBMS_OUTPUT.PUT_LINE('Inserting Member Tier data');
     DBMS_OUTPUT.PUT_LINE('==========================================');
 END;
 /
 
-@@member4_master_inserts.sql
-*/
+@@ZcePing/member_tier_inserts.sql
+
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Branch data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@WanJin/branch_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Product Category data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@WanJin/product_category_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Supplier data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ShengJie/supplier_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Voucher data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ZhenHao/voucher_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Delivery Company data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ShengJie/delivery_company_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Member Profile data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ZcePing/member_profile_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Mykasih Beneficiaries data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ZcePing/mykasih_beneficiaries_inserts.sql
+
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Staff data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@WanJin/staff_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Item data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@WanJin/item_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Stock data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@WanJin/stock_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Purchase Order data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ShengJie/purchase_order_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Order data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ZhenHao/order_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Order Item data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ZhenHao/order_item_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Customer data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ZcePing/point_transaction_inserts.sql
 
 COMMIT;
 

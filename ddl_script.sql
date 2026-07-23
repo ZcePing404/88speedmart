@@ -255,6 +255,7 @@ CREATE TABLE Member_Profiles (
     MemberID      VARCHAR2(10)                         NOT NULL,
     JoinDate      DATE                                 NOT NULL,
     ExpiryDate    DATE                                 NOT NULL,
+    PointsBalance NUMBER(10)      DEFAULT 0            NOT NULL,
     Status        VARCHAR2(15)    DEFAULT 'ACTIVE'     NOT NULL,
     CustomerID    VARCHAR2(10)                         NOT NULL,
     TierID        VARCHAR2(10)                         NOT NULL,
@@ -264,6 +265,8 @@ CREATE TABLE Member_Profiles (
         UNIQUE (CustomerID),
     CONSTRAINT CK_Member_Profile_Dates
         CHECK (ExpiryDate >= JoinDate),
+    CONSTRAINT CK_Member_Profile_Points
+        CHECK (PointsBalance >= 0),
     CONSTRAINT CK_Member_Profile_Status
         CHECK (Status IN ('ACTIVE', 'EXPIRED', 'SUSPENDED')),
     CONSTRAINT FK_Member_Profile_Cust
@@ -574,6 +577,23 @@ CREATE TABLE Orders (
             PaymentStatus <> 'PAID'
             OR PaymentDateTime IS NOT NULL
         ),
+    CONSTRAINT CK_Orders_Customer_Contact
+        CHECK (
+            (
+                CustomerID IS NOT NULL
+                AND ContactName IS NULL
+                AND ContactPhone IS NULL
+                AND ContactEmail IS NULL
+            )
+            OR
+            (
+                CustomerID IS NULL
+                AND ContactName IS NOT NULL
+                AND ContactPhone IS NOT NULL
+                AND ContactEmail IS NOT NULL
+            )
+        ),
+
     CONSTRAINT FK_Orders_Customer
         FOREIGN KEY (CustomerID)
         REFERENCES Customers (CustomerID),
