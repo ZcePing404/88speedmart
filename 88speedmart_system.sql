@@ -138,6 +138,15 @@ END;
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Purchase Order Items data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ShengJie/purchase_order_items_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
     DBMS_OUTPUT.PUT_LINE('Inserting Order data');
     DBMS_OUTPUT.PUT_LINE('==========================================');
 END;
@@ -162,6 +171,15 @@ END;
 /
 
 @@ZcePing/point_transaction_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Delivery data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ShengJie/deliveries_inserts.sql
 
 COMMIT;
 
