@@ -11,3 +11,7 @@ PC009,Personal Care,"Shampoo, soap, toothpaste, and skincare",ACTIVE
 PC010,Household Cleaning,"Detergents, disinfectants, and cleaning tools",ACTIVE
 PC011,Baby Products,"Baby milk, diapers, and baby food",ACTIVE
 PC012,Stationery and Daily Needs,"Paper, pens, batteries, and household items",ACTIVE
+PC013,Alcoholic Beverages,"Beers, wines, spirits, and other alcoholic drinks",ACTIVE
+PC014,Premium Items,Luxury and gourmet products,INACTIVE
+PC015,Organic Foods,Certified organic produce and packaged goods,INACTIVE
+PC016,Imported Goods,Specialty imported items,INACTIVE
