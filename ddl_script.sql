@@ -337,7 +337,7 @@ CREATE TABLE Staffs (
     CONSTRAINT CK_Staffs_Phone
         CHECK (REGEXP_LIKE(PhoneNo, '^[+]60[0-9]{8,10}$')),
     CONSTRAINT CK_Staffs_Status
-        CHECK (Status IN ('ACTIVE', 'INACTIVE')),
+        CHECK (Status IN ('ACTIVE', 'ON LEAVE', 'RESIGNED')),
     CONSTRAINT FK_Staffs_Branch
         FOREIGN KEY (BranchID)
         REFERENCES Branches (BranchID)
