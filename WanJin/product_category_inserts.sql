@@ -16,3 +16,7 @@ INSERT INTO Product_Categories (CategoryID, CategoryName, Description, Status) V
 INSERT INTO Product_Categories (CategoryID, CategoryName, Description, Status) VALUES ('PC010', 'Household Cleaning', 'Detergents, disinfectants, and cleaning tools', 'ACTIVE');
 INSERT INTO Product_Categories (CategoryID, CategoryName, Description, Status) VALUES ('PC011', 'Baby Products', 'Baby milk, diapers, and baby food', 'ACTIVE');
 INSERT INTO Product_Categories (CategoryID, CategoryName, Description, Status) VALUES ('PC012', 'Stationery and Daily Needs', 'Paper, pens, batteries, and household items', 'ACTIVE');
+INSERT INTO Product_Categories (CategoryID, CategoryName, Description, Status) VALUES ('PC013', 'Alcoholic Beverages', 'Beers, wines, spirits, and other alcoholic drinks', 'ACTIVE');
+INSERT INTO Product_Categories (CategoryID, CategoryName, Description, Status) VALUES ('PC014', 'Premium Items', 'Luxury and gourmet products', 'INACTIVE');
+INSERT INTO Product_Categories (CategoryID, CategoryName, Description, Status) VALUES ('PC015', 'Organic Foods', 'Certified organic produce and packaged goods', 'INACTIVE');
+INSERT INTO Product_Categories (CategoryID, CategoryName, Description, Status) VALUES ('PC016', 'Imported Goods', 'Specialty imported items', 'INACTIVE');
