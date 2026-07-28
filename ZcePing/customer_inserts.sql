@@ -3,9 +3,9 @@ SET SQLBLANKLINES ON
 SET ECHO OFF
 
 
-INSERT INTO Customers (CustomerID, CustomerName, Gender, ICNo, PhoneNo, Email, RegisteredDate, Status) VALUES ('C0001', 'Divya a/p Nair', 'FEMALE', '960921538332', '+60199554984', 'divya.a.p.nair.c0001@example.test', TO_DATE('2024-01-01', 'YYYY-MM-DD'), 'ACTIVE');
-INSERT INTO Customers (CustomerID, CustomerName, Gender, ICNo, PhoneNo, Email, RegisteredDate, Status) VALUES ('C0002', 'Goh Jia Wei', 'MALE', NULL, '+60124834068', 'goh.jia.wei.c0002@example.test', TO_DATE('2024-01-03', 'YYYY-MM-DD'), 'ACTIVE');
-INSERT INTO Customers (CustomerID, CustomerName, Gender, ICNo, PhoneNo, Email, RegisteredDate, Status) VALUES ('C0003', 'Loh Li Xuan', 'FEMALE', '540828299886', '+60105826532', 'loh.li.xuan.c0003@example.test', TO_DATE('2024-01-10', 'YYYY-MM-DD'), 'ACTIVE');
+INSERT INTO Customers (CustomerID, CustomerName, Gender, ICNo, PhoneNo, Email, RegisteredDate, Status) VALUES ('C0001', 'Divya a/p Nair', 'FEMALE', '960921538332', '+60199554984', 'divya.a.p.nair.c0001@example.test', TO_DATE('2024-01-13', 'YYYY-MM-DD'), 'ACTIVE');
+INSERT INTO Customers (CustomerID, CustomerName, Gender, ICNo, PhoneNo, Email, RegisteredDate, Status) VALUES ('C0002', 'Goh Jia Wei', 'MALE', NULL, '+60124834068', 'goh.jia.wei.c0002@example.test', TO_DATE('2024-01-13', 'YYYY-MM-DD'), 'ACTIVE');
+INSERT INTO Customers (CustomerID, CustomerName, Gender, ICNo, PhoneNo, Email, RegisteredDate, Status) VALUES ('C0003', 'Loh Li Xuan', 'FEMALE', '540828299886', '+60105826532', 'loh.li.xuan.c0003@example.test', TO_DATE('2024-01-16', 'YYYY-MM-DD'), 'ACTIVE');
 INSERT INTO Customers (CustomerID, CustomerName, Gender, ICNo, PhoneNo, Email, RegisteredDate, Status) VALUES ('C0004', 'Meera a/p Suresh', 'FEMALE', '831003320324', '+60102352781', 'meera.a.p.suresh.c0004@example.test', TO_DATE('2024-01-20', 'YYYY-MM-DD'), 'ACTIVE');
 INSERT INTO Customers (CustomerID, CustomerName, Gender, ICNo, PhoneNo, Email, RegisteredDate, Status) VALUES ('C0005', 'Rafiq bin Jamal', 'MALE', '650908155211', '+60191545707', 'rafiq.bin.jamal.c0005@example.test', TO_DATE('2024-02-01', 'YYYY-MM-DD'), 'ACTIVE');
 INSERT INTO Customers (CustomerID, CustomerName, Gender, ICNo, PhoneNo, Email, RegisteredDate, Status) VALUES ('C0006', 'Hafiz bin Basri', 'MALE', '040725598321', '+60106730441', 'hafiz.bin.basri.c0006@example.test', TO_DATE('2024-02-01', 'YYYY-MM-DD'), 'ACTIVE');
