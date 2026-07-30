@@ -69,7 +69,6 @@ CREATE TABLE Customers (
     PhoneNo         VARCHAR2(20),
     Email           VARCHAR2(255),
     RegisteredDate  DATE            DEFAULT SYSDATE      NOT NULL,
-    Status          VARCHAR2(15)    DEFAULT 'ACTIVE'     NOT NULL,
     CONSTRAINT PK_Customers
         PRIMARY KEY (CustomerID),
     CONSTRAINT UQ_Customers_ICNo
@@ -105,9 +104,7 @@ CREATE TABLE Customers (
                 '^[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}$',
                 'i'
             )
-        ),
-    CONSTRAINT CK_Customers_Status
-        CHECK (Status IN ('ACTIVE', 'INACTIVE'))
+        )
 );
 
 
@@ -279,12 +276,11 @@ CREATE TABLE Member_Profiles (
 
 
 CREATE TABLE Mykasih_Beneficiaries (
-    MyKasihID           VARCHAR2(10)                         NOT NULL,
-    MonthlyLimitAmount  NUMBER(12,2)    DEFAULT 100            NOT NULL,
-    AmountUsed          NUMBER(12,2)    DEFAULT 0            NOT NULL,
+    MyKasihID           VARCHAR2(10)                          NOT NULL,
+    MonthlyLimitAmount  NUMBER(12,2)    DEFAULT 100           NOT NULL,
+    AmountUsed          NUMBER(12,2)    DEFAULT 0             NOT NULL,
     ValidFrom           DATE                                  NOT NULL,
     ValidUntil          DATE                                  NOT NULL,
-    Status              VARCHAR2(15)    DEFAULT 'ACTIVE'      NOT NULL,
     CustomerID          VARCHAR2(10)                          NOT NULL,
     CONSTRAINT PK_Mykasih_Beneficiaries
         PRIMARY KEY (MyKasihID),
@@ -299,8 +295,6 @@ CREATE TABLE Mykasih_Beneficiaries (
         ),
     CONSTRAINT CK_Mykasih_Dates
         CHECK (ValidUntil >= ValidFrom),
-    CONSTRAINT CK_Mykasih_Status
-        CHECK (Status IN ('ACTIVE', 'EXPIRED', 'SUSPENDED')),
     CONSTRAINT FK_Mykasih_Customer
         FOREIGN KEY (CustomerID)
         REFERENCES Customers (CustomerID)
@@ -818,10 +812,10 @@ CREATE TABLE Point_Transactions (
         PRIMARY KEY (PointTransactionID),
     CONSTRAINT CK_Point_Trans_Type
         CHECK (
-            TransactionType IN ('EARN', 'REDEEM', 'REFUND', 'ADJUST')
+            TransactionType IN ('EARN', 'REDEEM', 'REFUND', 'ADJUST', 'EXPIRED')
         ),
     CONSTRAINT CK_Point_Trans_Points
-        CHECK (Points > 0),
+        CHECK (Points <> 0),
     CONSTRAINT FK_Point_Trans_Member
         FOREIGN KEY (MemberID)
         REFERENCES Member_Profiles (MemberID),
