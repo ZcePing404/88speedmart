@@ -61,7 +61,7 @@ BEGIN
 END;
 /
 
-@@ShengJie/supplier_inserts.sql
+@@ShengJie/suppliers_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -79,7 +79,7 @@ BEGIN
 END;
 /
 
-@@ShengJie/delivery_company_inserts.sql
+@@ShengJie/delivery_companies_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
