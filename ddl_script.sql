@@ -145,13 +145,10 @@ CREATE TABLE Product_Categories (
     CategoryID     VARCHAR2(10)                        NOT NULL,
     CategoryName   VARCHAR2(100)                       NOT NULL,
     Description    VARCHAR2(500),
-    Status         VARCHAR2(15)   DEFAULT 'ACTIVE'     NOT NULL,
     CONSTRAINT PK_Product_Categories
         PRIMARY KEY (CategoryID),
     CONSTRAINT UQ_Product_Cat_Name
         UNIQUE (CategoryName),
-    CONSTRAINT CK_Product_Cat_Status
-        CHECK (Status IN ('ACTIVE', 'INACTIVE'))
 );
 
 
@@ -339,7 +336,6 @@ CREATE TABLE Items (
     Description         VARCHAR2(500),
     IsHalal             CHAR(1)         DEFAULT 'N'          NOT NULL,
     IsMyKasihEligible   CHAR(1)         DEFAULT 'N'          NOT NULL,
-    Status              VARCHAR2(15)    DEFAULT 'ACTIVE'     NOT NULL,
     CategoryID          VARCHAR2(10)                          NOT NULL,
     CONSTRAINT PK_Items
         PRIMARY KEY (ItemID),
@@ -351,8 +347,6 @@ CREATE TABLE Items (
         CHECK (IsHalal IN ('Y', 'N')),
     CONSTRAINT CK_Items_IsMyKasih
         CHECK (IsMyKasihEligible IN ('Y', 'N')),
-    CONSTRAINT CK_Items_Status
-        CHECK (Status IN ('ACTIVE', 'INACTIVE')),
     CONSTRAINT FK_Items_Category
         FOREIGN KEY (CategoryID)
         REFERENCES Product_Categories (CategoryID)
