@@ -114,7 +114,6 @@ CREATE TABLE Member_Tiers (
     TierName     VARCHAR2(50)                        NOT NULL,
     AnnualFee    NUMBER(8,2)    DEFAULT 0            NOT NULL,
     PointRate    NUMBER(6,2)    DEFAULT 0            NOT NULL,
-    Status       VARCHAR2(15)   DEFAULT 'ACTIVE'     NOT NULL,
     CONSTRAINT PK_Member_Tiers
         PRIMARY KEY (TierID),
     CONSTRAINT UQ_Member_Tiers_Name
@@ -122,9 +121,7 @@ CREATE TABLE Member_Tiers (
     CONSTRAINT CK_Member_Tiers_Fee
         CHECK (AnnualFee >= 0),
     CONSTRAINT CK_Member_Tiers_Rate
-        CHECK (PointRate >= 0),
-    CONSTRAINT CK_Member_Tiers_Status
-        CHECK (Status IN ('ACTIVE', 'INACTIVE'))
+        CHECK (PointRate >= 0)
 );
 
 
