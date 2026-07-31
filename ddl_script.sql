@@ -133,7 +133,7 @@ CREATE TABLE Branches (
     State          VARCHAR2(80)                        NOT NULL,
     PostCode       VARCHAR2(5)                         NOT NULL,
     OpeningDate    DATE                                NOT NULL,
-    ClosingDate   DATE DEFAULT DATE '9999-12-31'       NOT NULL,
+    ClosingDate   DATE,
     CONSTRAINT PK_Branches
         PRIMARY KEY (BranchID),
     CONSTRAINT CK_Branches_PostCode
@@ -306,7 +306,7 @@ CREATE TABLE Staffs (
     Email         VARCHAR2(255)                       NOT NULL,
     PhoneNo       VARCHAR2(20)                        NOT NULL,
     HireDate      DATE                                NOT NULL,
-    ResignedDate  DATE DEFAULT DATE '9999-12-31'       NOT NULL,
+    ResignedDate  DATE,
     BranchID      VARCHAR2(10)                        NOT NULL,
     CONSTRAINT PK_Staffs
         PRIMARY KEY (StaffID),
