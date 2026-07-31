@@ -4,13 +4,6 @@ SET ECHO OFF;
 SET SERVEROUTPUT ON;
 WHENEVER SQLERROR CONTINUE;
 
-REM INSERTING into STAFFS
-SET DEFINE OFF;
-SET SQLBLANKLINES ON;
-SET ECHO OFF;
-SET SERVEROUTPUT ON;
-WHENEVER SQLERROR CONTINUE;
-
 INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0001', 'Azman Othman', 'ADMIN', 'azman.othman@gmail.com', '+60198627103', TO_DATE('2020-07-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B001');
 
 INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0002', 'Azman Zulkifli', 'MANAGER', 'azman.zulkifli@gmail.com', '+60132946409', TO_DATE('2020-07-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B001');
