@@ -4,99 +4,203 @@ SET ECHO OFF;
 SET SERVEROUTPUT ON;
 WHENEVER SQLERROR CONTINUE;
 
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0001', 'Azman Othman', 'ADMIN', 'azman.othman@gmail.com', '+601860903045', TO_DATE('2024-01-13','YYYY-MM-DD'), 'ACTIVE', 'B001');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0002', 'Azman Zulkifli', 'MANAGER', 'azman.zulkifli@gmail.com', '+609532039333', TO_DATE('2024-01-13','YYYY-MM-DD'), 'ACTIVE', 'B001');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0003', 'Rosli Yusof', 'MANAGER', 'rosli.yusof@speedmart.com.my', '+603862710332', TO_DATE('2024-01-13','YYYY-MM-DD'), 'ACTIVE', 'B001');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0004', 'Hassan Ibrahim', 'STOCK_STAFF', 'hassan.ibrahim@yahoo.com', '+60288137816', TO_DATE('2024-01-13','YYYY-MM-DD'), 'ACTIVE', 'B001');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0005', 'Mohd Yusof', 'STOCK_STAFF', 'mohd.yusof@yahoo.com', '+605411327766', TO_DATE('2024-01-13','YYYY-MM-DD'), 'ACTIVE', 'B001');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0006', 'Liyana Hassan', 'CASHIER', 'liyana.hassan@speedmart.com.my', '+60220920851', TO_DATE('2024-01-13','YYYY-MM-DD'), 'ACTIVE', 'B001');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0007', 'Rosli Ibrahim', 'CASHIER', 'rosli.ibrahim@shop.com', '+6083185367', TO_DATE('2024-01-13','YYYY-MM-DD'), 'ACTIVE', 'B001');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0008', 'Hassan Hussein', 'CASHIER', 'hassan.hussein@outlook.com', '+6011863094', TO_DATE('2025-06-15','YYYY-MM-DD'), 'ON LEAVE', 'B001');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0009', 'Liyana Razak', 'ADMIN', 'liyana.razak@gmail.com', '+60912307335', TO_DATE('2024-06-05','YYYY-MM-DD'), 'ACTIVE', 'B002');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0010', 'Ahmad Razak', 'MANAGER', 'ahmad.razak@gmail.com', '+600605323313', TO_DATE('2024-06-05','YYYY-MM-DD'), 'ACTIVE', 'B002');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0011', 'Rohani Abdullah', 'MANAGER', 'rohani.abdullah@gmail.com', '+6048053545', TO_DATE('2024-06-05','YYYY-MM-DD'), 'ACTIVE', 'B002');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0012', 'Ali Ibrahim', 'STOCK_STAFF', 'ali.ibrahim@outlook.com', '+6032588002', TO_DATE('2024-06-05','YYYY-MM-DD'), 'ACTIVE', 'B002');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0013', 'Khalid Razak', 'STOCK_STAFF', 'khalid.razak@yahoo.com', '+6000942705', TO_DATE('2024-06-05','YYYY-MM-DD'), 'ACTIVE', 'B002');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0014', 'Hassan Razak', 'CASHIER', 'hassan.razak@gmail.com', '+6045189852', TO_DATE('2024-06-05','YYYY-MM-DD'), 'ACTIVE', 'B002');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0015', 'Mohd Hassan', 'CASHIER', 'mohd.hassan@yahoo.com', '+6049003451', TO_DATE('2024-06-05','YYYY-MM-DD'), 'ACTIVE', 'B002');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0016', 'Khalid Abdullah', 'CASHIER', 'khalid.abdullah@yahoo.com', '+602075077530', TO_DATE('2026-01-28','YYYY-MM-DD'), 'RESIGNED', 'B002');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0017', 'Nor Zulkifli', 'ADMIN', 'nor.zulkifli@yahoo.com', '+6028960834', TO_DATE('2024-09-01','YYYY-MM-DD'), 'ACTIVE', 'B003');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0018', 'Siti Hassan', 'MANAGER', 'siti.hassan@speedmart.com.my', '+609161038838', TO_DATE('2024-09-01','YYYY-MM-DD'), 'ACTIVE', 'B003');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0019', 'Ali Yusof', 'MANAGER', 'ali.yusof@speedmart.com.my', '+6065642082', TO_DATE('2024-09-01','YYYY-MM-DD'), 'ACTIVE', 'B003');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0020', 'Azman Ahmad', 'STOCK_STAFF', 'azman.ahmad@speedmart.com.my', '+603455969508', TO_DATE('2024-09-01','YYYY-MM-DD'), 'ACTIVE', 'B003');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0021', 'Rohani Hussein', 'STOCK_STAFF', 'rohani.hussein@speedmart.com.my', '+60110082556', TO_DATE('2024-09-01','YYYY-MM-DD'), 'ACTIVE', 'B003');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0022', 'Mohd Abdullah', 'CASHIER', 'mohd.abdullah@shop.com', '+601041199685', TO_DATE('2024-09-01','YYYY-MM-DD'), 'ACTIVE', 'B003');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0023', 'Siti Salleh', 'CASHIER', 'siti.salleh@yahoo.com', '+60151361240', TO_DATE('2024-09-01','YYYY-MM-DD'), 'ACTIVE', 'B003');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0024', 'Fairuz Abdullah', 'CASHIER', 'fairuz.abdullah@outlook.com', '+6064503869', TO_DATE('2025-07-29','YYYY-MM-DD'), 'ON LEAVE', 'B003');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0025', 'Khalid Ibrahim', 'ADMIN', 'khalid.ibrahim@outlook.com', '+60592811498', TO_DATE('2025-01-03','YYYY-MM-DD'), 'ACTIVE', 'B004');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0026', 'Fatimah Zulkifli', 'MANAGER', 'fatimah.zulkifli@gmail.com', '+60268890491', TO_DATE('2025-01-03','YYYY-MM-DD'), 'ACTIVE', 'B004');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0027', 'Nor Yusof', 'MANAGER', 'nor.yusof@yahoo.com', '+608441645646', TO_DATE('2025-01-03','YYYY-MM-DD'), 'ACTIVE', 'B004');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0028', 'Liyana Hussein', 'STOCK_STAFF', 'liyana.hussein@gmail.com', '+60376513902', TO_DATE('2025-01-03','YYYY-MM-DD'), 'ACTIVE', 'B004');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0029', 'Fatimah Othman', 'STOCK_STAFF', 'fatimah.othman@shop.com', '+60287068765', TO_DATE('2025-01-03','YYYY-MM-DD'), 'ACTIVE', 'B004');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0030', 'Ismail Razak', 'CASHIER', 'ismail.razak@speedmart.com.my', '+602802710697', TO_DATE('2025-01-03','YYYY-MM-DD'), 'ACTIVE', 'B004');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0031', 'Rosli Othman', 'CASHIER', 'rosli.othman@shop.com', '+6066961644', TO_DATE('2025-01-03','YYYY-MM-DD'), 'ACTIVE', 'B004');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0032', 'Fatimah Hassan', 'CASHIER', 'fatimah.hassan@speedmart.com.my', '+6073387706', TO_DATE('2025-11-30','YYYY-MM-DD'), 'ON LEAVE', 'B004');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0033', 'Ali Zulkifli', 'ADMIN', 'ali.zulkifli@outlook.com', '+60585904028', TO_DATE('2025-02-23','YYYY-MM-DD'), 'ACTIVE', 'B005');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0034', 'Nur Ali', 'MANAGER', 'nur.ali@shop.com', '+603845181853', TO_DATE('2025-02-23','YYYY-MM-DD'), 'ACTIVE', 'B005');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0035', 'Ali Ali', 'MANAGER', 'ali.ali@yahoo.com', '+6073851389', TO_DATE('2025-02-23','YYYY-MM-DD'), 'ACTIVE', 'B005');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0036', 'Ismail Hassan', 'STOCK_STAFF', 'ismail.hassan@speedmart.com.my', '+607436004057', TO_DATE('2025-02-23','YYYY-MM-DD'), 'ACTIVE', 'B005');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0037', 'Zainal Ibrahim', 'STOCK_STAFF', 'zainal.ibrahim@outlook.com', '+6089945857', TO_DATE('2025-02-23','YYYY-MM-DD'), 'ACTIVE', 'B005');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0038', 'Fairuz Salleh', 'CASHIER', 'fairuz.salleh@outlook.com', '+60068936961', TO_DATE('2025-02-23','YYYY-MM-DD'), 'ACTIVE', 'B005');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0039', 'Rosli Ahmad', 'CASHIER', 'rosli.ahmad@outlook.com', '+60038006551', TO_DATE('2025-02-23','YYYY-MM-DD'), 'ACTIVE', 'B005');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0040', 'Fatimah Abdullah', 'CASHIER', 'fatimah.abdullah@speedmart.com.my', '+60714968602', TO_DATE('2025-12-21','YYYY-MM-DD'), 'ACTIVE', 'B005');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0041', 'Mohd Ahmad', 'ADMIN', 'mohd.ahmad@yahoo.com', '+6081399898', TO_DATE('2025-03-21','YYYY-MM-DD'), 'ACTIVE', 'B006');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0042', 'Rohani Salleh', 'MANAGER', 'rohani.salleh@yahoo.com', '+604323430938', TO_DATE('2025-03-21','YYYY-MM-DD'), 'ACTIVE', 'B006');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0043', 'Zainal Ali', 'MANAGER', 'zainal.ali@yahoo.com', '+604426266822', TO_DATE('2025-03-21','YYYY-MM-DD'), 'ACTIVE', 'B006');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0044', 'Fatimah Hussein', 'STOCK_STAFF', 'fatimah.hussein@yahoo.com', '+605799699123', TO_DATE('2025-03-21','YYYY-MM-DD'), 'ACTIVE', 'B006');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0045', 'Fairuz Zulkifli', 'STOCK_STAFF', 'fairuz.zulkifli@yahoo.com', '+605043241851', TO_DATE('2025-03-21','YYYY-MM-DD'), 'ACTIVE', 'B006');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0046', 'Nur Salleh', 'CASHIER', 'nur.salleh@yahoo.com', '+60220138091', TO_DATE('2025-03-21','YYYY-MM-DD'), 'ACTIVE', 'B006');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0047', 'Ismail Hussein', 'CASHIER', 'ismail.hussein@shop.com', '+6004057992', TO_DATE('2025-03-21','YYYY-MM-DD'), 'ACTIVE', 'B006');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0048', 'Ahmad Ahmad', 'CASHIER', 'ahmad.ahmad@yahoo.com', '+60031378349', TO_DATE('2026-01-04','YYYY-MM-DD'), 'ACTIVE', 'B006');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0049', 'Mohd Hussein', 'ADMIN', 'mohd.hussein@gmail.com', '+60077837385', TO_DATE('2025-05-17','YYYY-MM-DD'), 'ACTIVE', 'B007');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0050', 'Nor Ibrahim', 'MANAGER', 'nor.ibrahim@gmail.com', '+608005039542', TO_DATE('2025-05-17','YYYY-MM-DD'), 'ACTIVE', 'B007');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0051', 'Ismail Yusof', 'MANAGER', 'ismail.yusof@outlook.com', '+6092578404', TO_DATE('2025-05-17','YYYY-MM-DD'), 'ACTIVE', 'B007');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0052', 'Azman Ali', 'STOCK_STAFF', 'azman.ali@shop.com', '+6011620023', TO_DATE('2025-05-17','YYYY-MM-DD'), 'ACTIVE', 'B007');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0053', 'Fatimah Ibrahim', 'STOCK_STAFF', 'fatimah.ibrahim@gmail.com', '+60381258679', TO_DATE('2025-05-17','YYYY-MM-DD'), 'ACTIVE', 'B007');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0054', 'Nor Salleh', 'CASHIER', 'nor.salleh@shop.com', '+60466419793', TO_DATE('2025-05-17','YYYY-MM-DD'), 'ACTIVE', 'B007');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0055', 'Mohd Salleh', 'CASHIER', 'mohd.salleh@shop.com', '+609097503605', TO_DATE('2025-05-17','YYYY-MM-DD'), 'ACTIVE', 'B007');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0056', 'Rosli Hussein', 'CASHIER', 'rosli.hussein@yahoo.com', '+601424865403', TO_DATE('2026-06-22','YYYY-MM-DD'), 'ON LEAVE', 'B007');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0057', 'Azman Hussein', 'ADMIN', 'azman.hussein@outlook.com', '+608714357752', TO_DATE('2025-05-21','YYYY-MM-DD'), 'ACTIVE', 'B008');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0058', 'Siti Zulkifli', 'MANAGER', 'siti.zulkifli@shop.com', '+601954922883', TO_DATE('2025-05-21','YYYY-MM-DD'), 'ACTIVE', 'B008');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0059', 'Rohani Ali', 'MANAGER', 'rohani.ali@outlook.com', '+6048070749', TO_DATE('2025-05-21','YYYY-MM-DD'), 'ACTIVE', 'B008');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0060', 'Ismail Othman', 'STOCK_STAFF', 'ismail.othman@speedmart.com.my', '+601847246137', TO_DATE('2025-05-21','YYYY-MM-DD'), 'ACTIVE', 'B008');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0061', 'Ali Salleh', 'STOCK_STAFF', 'ali.salleh@speedmart.com.my', '+60537327619', TO_DATE('2025-05-21','YYYY-MM-DD'), 'ACTIVE', 'B008');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0062', 'Ali Othman', 'CASHIER', 'ali.othman@yahoo.com', '+600121512795', TO_DATE('2025-05-21','YYYY-MM-DD'), 'ACTIVE', 'B008');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0063', 'Ali Hassan', 'CASHIER', 'ali.hassan@speedmart.com.my', '+603860083398', TO_DATE('2025-05-21','YYYY-MM-DD'), 'ACTIVE', 'B008');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0064', 'Nor Razak', 'CASHIER', 'nor.razak@yahoo.com', '+606410179622', TO_DATE('2026-03-14','YYYY-MM-DD'), 'ACTIVE', 'B008');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0065', 'Rosli Hassan', 'ADMIN', 'rosli.hassan@outlook.com', '+6022575254', TO_DATE('2025-06-01','YYYY-MM-DD'), 'ACTIVE', 'B009');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0066', 'Khalid Ahmad', 'MANAGER', 'khalid.ahmad@yahoo.com', '+6018450606', TO_DATE('2025-06-01','YYYY-MM-DD'), 'ACTIVE', 'B009');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0067', 'Nur Zulkifli', 'MANAGER', 'nur.zulkifli@shop.com', '+6043944011', TO_DATE('2025-06-01','YYYY-MM-DD'), 'ACTIVE', 'B009');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0068', 'Siti Yusof', 'STOCK_STAFF', 'siti.yusof@yahoo.com', '+604009807528', TO_DATE('2025-06-01','YYYY-MM-DD'), 'ACTIVE', 'B009');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0069', 'Khalid Zulkifli', 'STOCK_STAFF', 'khalid.zulkifli@shop.com', '+60448787376', TO_DATE('2025-06-01','YYYY-MM-DD'), 'ACTIVE', 'B009');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0070', 'Ahmad Hussein', 'CASHIER', 'ahmad.hussein@shop.com', '+6046694262', TO_DATE('2025-06-01','YYYY-MM-DD'), 'ACTIVE', 'B009');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0071', 'Khalid Hassan', 'CASHIER', 'khalid.hassan@outlook.com', '+6033393249', TO_DATE('2025-06-01','YYYY-MM-DD'), 'ACTIVE', 'B009');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0072', 'Fairuz Hussein', 'CASHIER', 'fairuz.hussein@shop.com', '+606664434566', TO_DATE('2025-11-21','YYYY-MM-DD'), 'ACTIVE', 'B009');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0073', 'Fairuz Ibrahim', 'ADMIN', 'fairuz.ibrahim@speedmart.com.my', '+60863767694', TO_DATE('2025-10-27','YYYY-MM-DD'), 'ACTIVE', 'B010');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0074', 'Mohd Othman', 'MANAGER', 'mohd.othman@speedmart.com.my', '+60219089765', TO_DATE('2025-10-27','YYYY-MM-DD'), 'ACTIVE', 'B010');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0075', 'Rosli Ali', 'MANAGER', 'rosli.ali@gmail.com', '+60083803318', TO_DATE('2025-10-27','YYYY-MM-DD'), 'ACTIVE', 'B010');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0076', 'Siti Ibrahim', 'STOCK_STAFF', 'siti.ibrahim@yahoo.com', '+6082067861', TO_DATE('2025-10-27','YYYY-MM-DD'), 'ACTIVE', 'B010');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0077', 'Fatimah Razak', 'STOCK_STAFF', 'fatimah.razak@gmail.com', '+601047124515', TO_DATE('2025-10-27','YYYY-MM-DD'), 'ACTIVE', 'B010');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0078', 'Ismail Ali', 'CASHIER', 'ismail.ali@outlook.com', '+60183663991', TO_DATE('2025-10-27','YYYY-MM-DD'), 'ACTIVE', 'B010');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0079', 'Nor Abdullah', 'CASHIER', 'nor.abdullah@yahoo.com', '+6005251642', TO_DATE('2025-10-27','YYYY-MM-DD'), 'ACTIVE', 'B010');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0080', 'Liyana Ibrahim', 'CASHIER', 'liyana.ibrahim@yahoo.com', '+601351184593', TO_DATE('2026-03-08','YYYY-MM-DD'), 'ACTIVE', 'B010');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0081', 'Fatimah Ahmad', 'ADMIN', 'fatimah.ahmad@speedmart.com.my', '+60701362509', TO_DATE('2025-11-25','YYYY-MM-DD'), 'ACTIVE', 'B011');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0082', 'Liyana Yusof', 'MANAGER', 'liyana.yusof@speedmart.com.my', '+60252990093', TO_DATE('2025-11-25','YYYY-MM-DD'), 'ACTIVE', 'B011');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0083', 'Ahmad Abdullah', 'MANAGER', 'ahmad.abdullah@shop.com', '+60903797486', TO_DATE('2025-11-25','YYYY-MM-DD'), 'ACTIVE', 'B011');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0084', 'Nor Hassan', 'STOCK_STAFF', 'nor.hassan@speedmart.com.my', '+6050765841', TO_DATE('2025-11-25','YYYY-MM-DD'), 'ACTIVE', 'B011');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0085', 'Rohani Zulkifli', 'STOCK_STAFF', 'rohani.zulkifli@speedmart.com.my', '+600539748798', TO_DATE('2025-11-25','YYYY-MM-DD'), 'ACTIVE', 'B011');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0086', 'Ahmad Ali', 'CASHIER', 'ahmad.ali@gmail.com', '+602892093943', TO_DATE('2025-11-25','YYYY-MM-DD'), 'ACTIVE', 'B011');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0087', 'Fairuz Ali', 'CASHIER', 'fairuz.ali@shop.com', '+60790603240', TO_DATE('2025-11-25','YYYY-MM-DD'), 'ACTIVE', 'B011');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0088', 'Nor Ahmad', 'CASHIER', 'nor.ahmad@shop.com', '+601769146195', TO_DATE('2026-02-02','YYYY-MM-DD'), 'ON LEAVE', 'B011');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0089', 'Khalid Othman', 'ADMIN', 'khalid.othman@outlook.com', '+6025811114', TO_DATE('2025-12-07','YYYY-MM-DD'), 'RESIGNED', 'B012');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0090', 'Mohd Ali', 'MANAGER', 'mohd.ali@shop.com', '+600349666882', TO_DATE('2025-12-07','YYYY-MM-DD'), 'RESIGNED', 'B012');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0091', 'Ismail Zulkifli', 'MANAGER', 'ismail.zulkifli@outlook.com', '+608598231834', TO_DATE('2025-12-07','YYYY-MM-DD'), 'RESIGNED', 'B012');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0092', 'Zainal Abdullah', 'STOCK_STAFF', 'zainal.abdullah@speedmart.com.my', '+6099459475', TO_DATE('2025-12-07','YYYY-MM-DD'), 'RESIGNED', 'B012');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0093', 'Nur Hassan', 'STOCK_STAFF', 'nur.hassan@outlook.com', '+609356905479', TO_DATE('2025-12-07','YYYY-MM-DD'), 'RESIGNED', 'B012');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0094', 'Ahmad Othman', 'CASHIER', 'ahmad.othman@speedmart.com.my', '+60586460393', TO_DATE('2025-12-07','YYYY-MM-DD'), 'RESIGNED', 'B012');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0095', 'Rosli Abdullah', 'CASHIER', 'rosli.abdullah@yahoo.com', '+60582270558', TO_DATE('2025-12-07','YYYY-MM-DD'), 'RESIGNED', 'B012');
-INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, Status, BranchID) VALUES ('S0096', 'Liyana Abdullah', 'CASHIER', 'liyana.abdullah@gmail.com', '+6045491628', TO_DATE('2026-03-31','YYYY-MM-DD'), 'RESIGNED', 'B012');
+REM INSERTING into STAFFS
+SET DEFINE OFF;
+SET SQLBLANKLINES ON;
+SET ECHO OFF;
+SET SERVEROUTPUT ON;
+WHENEVER SQLERROR CONTINUE;
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0001', 'Azman Othman', 'ADMIN', 'azman.othman@gmail.com', '+60198627103', TO_DATE('2020-07-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B001');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0002', 'Azman Zulkifli', 'MANAGER', 'azman.zulkifli@gmail.com', '+60132946409', TO_DATE('2020-07-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B001');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0003', 'Rosli Yusof', 'MANAGER', 'rosli.yusof@speedmart.com.my', '+60131615411', TO_DATE('2020-07-15','YYYY-MM-DD'), TO_DATE('2022-09-01','YYYY-MM-DD'), 'B001');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0004', 'Hassan Ibrahim', 'STOCK_STAFF', 'hassan.ibrahim@yahoo.com', '+60132728942', TO_DATE('2020-07-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B001');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0005', 'Mohd Yusof', 'STOCK_STAFF', 'mohd.yusof@yahoo.com', '+60100920851', TO_DATE('2020-07-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B001');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0006', 'Liyana Hassan', 'CASHIER', 'liyana.hassan@speedmart.com.my', '+60128318536', TO_DATE('2020-07-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B001');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0007', 'Rosli Ibrahim', 'CASHIER', 'rosli.ibrahim@shop.com', '+60193118630', TO_DATE('2020-07-15','YYYY-MM-DD'), TO_DATE('2023-06-15','YYYY-MM-DD'), 'B001');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0008', 'Hassan Hussein', 'CASHIER', 'hassan.hussein@outlook.com', '+60138480851', TO_DATE('2022-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B001');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0009', 'Liyana Razak', 'ADMIN', 'liyana.razak@gmail.com', '+60166430060', TO_DATE('2020-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B002');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0010', 'Ahmad Razak', 'MANAGER', 'ahmad.razak@gmail.com', '+60193233139', TO_DATE('2020-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B002');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0011', 'Rohani Abdullah', 'MANAGER', 'rohani.abdullah@gmail.com', '+60183752745', TO_DATE('2020-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B002');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0012', 'Ali Ibrahim', 'STOCK_STAFF', 'ali.ibrahim@outlook.com', '+60142467119', TO_DATE('2020-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B002');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0013', 'Khalid Razak', 'STOCK_STAFF', 'khalid.razak@yahoo.com', '+60131009427', TO_DATE('2020-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B002');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0014', 'Hassan Razak', 'CASHIER', 'hassan.razak@gmail.com', '+60135605738', TO_DATE('2020-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B002');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0015', 'Mohd Hassan', 'CASHIER', 'mohd.hassan@yahoo.com', '+60199014900', TO_DATE('2020-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B002');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0016', 'Khalid Abdullah', 'CASHIER', 'khalid.abdullah@yahoo.com', '+60161722075', TO_DATE('2023-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B002');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0017', 'Nor Zulkifli', 'ADMIN', 'nor.zulkifli@yahoo.com', '+60147753092', TO_DATE('2021-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B003');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0018', 'Siti Hassan', 'MANAGER', 'siti.hassan@speedmart.com.my', '+60112896083', TO_DATE('2021-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B003');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0019', 'Ali Yusof', 'MANAGER', 'ali.yusof@speedmart.com.my', '+60194567026', TO_DATE('2021-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B003');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0020', 'Azman Ahmad', 'STOCK_STAFF', 'azman.ahmad@speedmart.com.my', '+60178384656', TO_DATE('2021-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B003');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0021', 'Rohani Hussein', 'STOCK_STAFF', 'rohani.hussein@speedmart.com.my', '+60138171560', TO_DATE('2021-08-15','YYYY-MM-DD'), TO_DATE('2025-11-01','YYYY-MM-DD'), 'B003');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0022', 'Mohd Abdullah', 'CASHIER', 'mohd.abdullah@shop.com', '+60193902521', TO_DATE('2021-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B003');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0023', 'Siti Salleh', 'CASHIER', 'siti.salleh@yahoo.com', '+60129115857', TO_DATE('2021-08-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B003');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0024', 'Fairuz Abdullah', 'CASHIER', 'fairuz.abdullah@outlook.com', '+60110289526', TO_DATE('2024-01-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B003');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0025', 'Khalid Ibrahim', 'ADMIN', 'khalid.ibrahim@outlook.com', '+60124498156', TO_DATE('2021-11-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B004');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0026', 'Fatimah Zulkifli', 'MANAGER', 'fatimah.zulkifli@gmail.com', '+60180392700', TO_DATE('2021-11-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B004');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0027', 'Nor Yusof', 'MANAGER', 'nor.yusof@yahoo.com', '+60146967338', TO_DATE('2021-11-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B004');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0028', 'Liyana Hussein', 'STOCK_STAFF', 'liyana.hussein@gmail.com', '+60142433454', TO_DATE('2021-11-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B004');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0029', 'Fatimah Othman', 'STOCK_STAFF', 'fatimah.othman@shop.com', '+60134419154', TO_DATE('2021-11-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B004');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0030', 'Ismail Razak', 'CASHIER', 'ismail.razak@speedmart.com.my', '+60135611703', TO_DATE('2021-11-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B004');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0031', 'Rosli Othman', 'CASHIER', 'rosli.othman@shop.com', '+60176989419', TO_DATE('2021-11-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B004');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0032', 'Fatimah Hassan', 'CASHIER', 'fatimah.hassan@speedmart.com.my', '+60142300528', TO_DATE('2025-05-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B004');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0033', 'Ali Zulkifli', 'ADMIN', 'ali.zulkifli@outlook.com', '+60107816586', TO_DATE('2022-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B005');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0034', 'Nur Ali', 'MANAGER', 'nur.ali@shop.com', '+60142710697', TO_DATE('2022-02-15','YYYY-MM-DD'), TO_DATE('2023-10-01','YYYY-MM-DD'), 'B005');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0035', 'Ali Ali', 'MANAGER', 'ali.ali@yahoo.com', '+60106696164', TO_DATE('2022-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B005');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0036', 'Ismail Hassan', 'STOCK_STAFF', 'ismail.hassan@speedmart.com.my', '+60126473387', TO_DATE('2022-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B005');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0037', 'Zainal Ibrahim', 'STOCK_STAFF', 'zainal.ibrahim@outlook.com', '+60100793414', TO_DATE('2022-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B005');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0038', 'Fairuz Salleh', 'CASHIER', 'fairuz.salleh@outlook.com', '+60116146186', TO_DATE('2022-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B005');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0039', 'Rosli Ahmad', 'CASHIER', 'rosli.ahmad@outlook.com', '+60178451818', TO_DATE('2022-02-15','YYYY-MM-DD'), TO_DATE('2025-04-01','YYYY-MM-DD'), 'B005');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0040', 'Fatimah Abdullah', 'CASHIER', 'fatimah.abdullah@speedmart.com.my', '+60107385138', TO_DATE('2025-12-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B005');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0041', 'Mohd Ahmad', 'ADMIN', 'mohd.ahmad@yahoo.com', '+60177743600', TO_DATE('2023-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B006');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0042', 'Rohani Salleh', 'MANAGER', 'rohani.salleh@yahoo.com', '+60100941403', TO_DATE('2023-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B006');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0043', 'Zainal Ali', 'MANAGER', 'zainal.ali@yahoo.com', '+60105733379', TO_DATE('2023-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B006');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0044', 'Fatimah Hussein', 'STOCK_STAFF', 'fatimah.hussein@yahoo.com', '+60116961944', TO_DATE('2023-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B006');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0045', 'Fairuz Zulkifli', 'STOCK_STAFF', 'fairuz.zulkifli@yahoo.com', '+60170655154', TO_DATE('2023-02-15','YYYY-MM-DD'), TO_DATE('2025-01-01','YYYY-MM-DD'), 'B006');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0046', 'Nur Salleh', 'CASHIER', 'nur.salleh@yahoo.com', '+60123931321', TO_DATE('2023-02-15','YYYY-MM-DD'), TO_DATE('2025-06-01','YYYY-MM-DD'), 'B006');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0047', 'Ismail Hussein', 'CASHIER', 'ismail.hussein@shop.com', '+60130503057', TO_DATE('2023-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B006');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0048', 'Ahmad Ahmad', 'CASHIER', 'ahmad.ahmad@yahoo.com', '+60170806568', TO_DATE('2025-12-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B006');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0049', 'Mohd Hussein', 'ADMIN', 'mohd.hussein@gmail.com', '+60161814426', TO_DATE('2023-03-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B007');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0050', 'Nor Ibrahim', 'MANAGER', 'nor.ibrahim@gmail.com', '+60168222570', TO_DATE('2023-03-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B007');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0051', 'Ismail Yusof', 'MANAGER', 'ismail.yusof@outlook.com', '+60196991231', TO_DATE('2023-03-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B007');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0052', 'Azman Ali', 'STOCK_STAFF', 'azman.ali@shop.com', '+60102616421', TO_DATE('2023-03-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B007');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0053', 'Fatimah Ibrahim', 'STOCK_STAFF', 'fatimah.ibrahim@gmail.com', '+60119122013', TO_DATE('2023-03-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B007');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0054', 'Nor Salleh', 'CASHIER', 'nor.salleh@shop.com', '+60139182803', TO_DATE('2023-03-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B007');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0055', 'Mohd Salleh', 'CASHIER', 'mohd.salleh@shop.com', '+60179925346', TO_DATE('2023-03-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B007');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0056', 'Rosli Hussein', 'CASHIER', 'rosli.hussein@yahoo.com', '+60143495007', TO_DATE('2025-05-15','YYYY-MM-DD'), TO_DATE('2025-07-15','YYYY-MM-DD'), 'B007');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0057', 'Azman Hussein', 'ADMIN', 'azman.hussein@outlook.com', '+60173738595', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B008');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0058', 'Siti Zulkifli', 'MANAGER', 'siti.zulkifli@shop.com', '+60107715859', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B008');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0059', 'Rohani Ali', 'MANAGER', 'rohani.ali@outlook.com', '+60146792578', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B008');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0060', 'Ismail Othman', 'STOCK_STAFF', 'ismail.othman@speedmart.com.my', '+60107851162', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B008');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0061', 'Ali Salleh', 'STOCK_STAFF', 'ali.salleh@speedmart.com.my', '+60100239232', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B008');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0062', 'Ali Othman', 'CASHIER', 'ali.othman@yahoo.com', '+60165867964', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('2025-07-01','YYYY-MM-DD'), 'B008');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0063', 'Ali Hassan', 'CASHIER', 'ali.hassan@speedmart.com.my', '+60164197935', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B008');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0064', 'Nor Razak', 'CASHIER', 'nor.razak@yahoo.com', '+60115036057', TO_DATE('2024-10-01','YYYY-MM-DD'), TO_DATE('2025-11-15','YYYY-MM-DD'), 'B008');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0065', 'Rosli Hassan', 'ADMIN', 'rosli.hassan@outlook.com', '+60125814483', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B009');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0066', 'Khalid Ahmad', 'MANAGER', 'khalid.ahmad@yahoo.com', '+60113793871', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B009');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0067', 'Nur Zulkifli', 'MANAGER', 'nur.zulkifli@shop.com', '+60161929096', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('2024-03-15','YYYY-MM-DD'), 'B009');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0068', 'Siti Yusof', 'STOCK_STAFF', 'siti.yusof@yahoo.com', '+60121013005', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('2025-08-15','YYYY-MM-DD'), 'B009');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0069', 'Khalid Zulkifli', 'STOCK_STAFF', 'khalid.zulkifli@shop.com', '+60161222620', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B009');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0070', 'Ahmad Hussein', 'CASHIER', 'ahmad.hussein@shop.com', '+60109609133', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B009');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0071', 'Khalid Hassan', 'CASHIER', 'khalid.hassan@outlook.com', '+60123735373', TO_DATE('2024-01-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B009');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0072', 'Fairuz Hussein', 'CASHIER', 'fairuz.hussein@shop.com', '+60101991012', TO_DATE('2025-02-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B009');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0073', 'Fairuz Ibrahim', 'ADMIN', 'fairuz.ibrahim@speedmart.com.my', '+60125127958', TO_DATE('2025-03-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B010');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0074', 'Mohd Othman', 'MANAGER', 'mohd.othman@speedmart.com.my', '+60178600833', TO_DATE('2025-03-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B010');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0075', 'Rosli Ali', 'MANAGER', 'rosli.ali@gmail.com', '+60137978893', TO_DATE('2025-03-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B010');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0076', 'Siti Ibrahim', 'STOCK_STAFF', 'siti.ibrahim@yahoo.com', '+60102208063', TO_DATE('2025-03-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B010');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0077', 'Fatimah Razak', 'STOCK_STAFF', 'fatimah.razak@gmail.com', '+60175254616', TO_DATE('2025-03-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B010');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0078', 'Ismail Ali', 'CASHIER', 'ismail.ali@outlook.com', '+60172005646', TO_DATE('2025-03-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B010');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0079', 'Nor Abdullah', 'CASHIER', 'nor.abdullah@yahoo.com', '+60181414050', TO_DATE('2025-03-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B010');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0080', 'Liyana Ibrahim', 'CASHIER', 'liyana.ibrahim@yahoo.com', '+60117827612', TO_DATE('2025-10-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B010');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0081', 'Fatimah Ahmad', 'ADMIN', 'fatimah.ahmad@speedmart.com.my', '+60174487873', TO_DATE('2025-06-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B011');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0082', 'Liyana Yusof', 'MANAGER', 'liyana.yusof@speedmart.com.my', '+60134669426', TO_DATE('2025-06-01','YYYY-MM-DD'), TO_DATE('2025-06-15','YYYY-MM-DD'), 'B011');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0083', 'Ahmad Abdullah', 'MANAGER', 'ahmad.abdullah@shop.com', '+60107191015', TO_DATE('2025-06-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B011');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0084', 'Nor Hassan', 'STOCK_STAFF', 'nor.hassan@speedmart.com.my', '+60179357183', TO_DATE('2025-06-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B011');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0085', 'Rohani Zulkifli', 'STOCK_STAFF', 'rohani.zulkifli@speedmart.com.my', '+60167311514', TO_DATE('2025-06-01','YYYY-MM-DD'), TO_DATE('2025-10-01','YYYY-MM-DD'), 'B011');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0086', 'Ahmad Ali', 'CASHIER', 'ahmad.ali@gmail.com', '+60143767694', TO_DATE('2025-06-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B011');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0087', 'Fairuz Ali', 'CASHIER', 'fairuz.ali@shop.com', '+60162190897', TO_DATE('2025-06-01','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B011');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0088', 'Nor Ahmad', 'CASHIER', 'nor.ahmad@shop.com', '+60140838033', TO_DATE('2025-10-15','YYYY-MM-DD'), TO_DATE('9999-12-31','YYYY-MM-DD'), 'B011');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0089', 'Khalid Othman', 'ADMIN', 'khalid.othman@outlook.com', '+60130853940', TO_DATE('2025-08-15','YYYY-MM-DD'), TO_DATE('2025-08-15','YYYY-MM-DD'), 'B012');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0090', 'Mohd Ali', 'MANAGER', 'mohd.ali@shop.com', '+60127987724', TO_DATE('2025-08-15','YYYY-MM-DD'), TO_DATE('2025-08-15','YYYY-MM-DD'), 'B012');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0091', 'Ismail Zulkifli', 'MANAGER', 'ismail.zulkifli@outlook.com', '+60167183663', TO_DATE('2025-08-15','YYYY-MM-DD'), TO_DATE('2025-08-15','YYYY-MM-DD'), 'B012');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0092', 'Zainal Abdullah', 'STOCK_STAFF', 'zainal.abdullah@speedmart.com.my', '+60117999905', TO_DATE('2025-08-15','YYYY-MM-DD'), TO_DATE('2025-08-15','YYYY-MM-DD'), 'B012');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0093', 'Nur Hassan', 'STOCK_STAFF', 'nur.hassan@outlook.com', '+60111439238', TO_DATE('2025-08-15','YYYY-MM-DD'), TO_DATE('2025-08-15','YYYY-MM-DD'), 'B012');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0094', 'Ahmad Othman', 'CASHIER', 'ahmad.othman@speedmart.com.my', '+60184964764', TO_DATE('2025-08-15','YYYY-MM-DD'), TO_DATE('2025-08-15','YYYY-MM-DD'), 'B012');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0095', 'Rosli Abdullah', 'CASHIER', 'rosli.abdullah@yahoo.com', '+60142529900', TO_DATE('2025-08-15','YYYY-MM-DD'), TO_DATE('2025-08-15','YYYY-MM-DD'), 'B012');
+
+INSERT INTO Staffs (StaffID, StaffName, Role, Email, PhoneNo, HireDate, ResignedDate, BranchID) VALUES ('S0096', 'Liyana Abdullah', 'CASHIER', 'liyana.abdullah@gmail.com', '+60163797486', TO_DATE('2025-09-01','YYYY-MM-DD'), TO_DATE('2025-09-01','YYYY-MM-DD'), 'B012');
+
+COMMIT;
