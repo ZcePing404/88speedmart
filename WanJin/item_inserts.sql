@@ -4,13 +4,6 @@ SET ECHO OFF;
 SET SERVEROUTPUT ON;
 WHENEVER SQLERROR CONTINUE;
 
-REM INSERTING into ITEMS
-SET DEFINE OFF;
-SET SQLBLANKLINES ON;
-SET ECHO OFF;
-SET SERVEROUTPUT ON;
-WHENEVER SQLERROR CONTINUE;
-
 INSERT INTO Items (ItemID, ItemName, UnitPrice, UnitMeasure, Description, IsHalal, IsMyKasihEligible, CategoryID) VALUES ('I0046', 'Coklat 100g', 1.2, 'PCS', 'Coklat 100g - Snacks and Confectionery', 'Y', 'N', 'PC005');
 
 INSERT INTO Items (ItemID, ItemName, UnitPrice, UnitMeasure, Description, IsHalal, IsMyKasihEligible, CategoryID) VALUES ('I0047', 'Biskut 200g', 3.9, 'BOX', 'Biskut 200g - Snacks and Confectionery', 'Y', 'N', 'PC005');
