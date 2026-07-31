@@ -148,7 +148,7 @@ CREATE TABLE Product_Categories (
     CONSTRAINT PK_Product_Categories
         PRIMARY KEY (CategoryID),
     CONSTRAINT UQ_Product_Cat_Name
-        UNIQUE (CategoryName),
+        UNIQUE (CategoryName)
 );
 
 
