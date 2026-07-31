@@ -133,11 +133,13 @@ CREATE TABLE Branches (
     State          VARCHAR2(80)                        NOT NULL,
     PostCode       VARCHAR2(5)                         NOT NULL,
     OpeningDate    DATE                                NOT NULL,
-    ClosingDate    DATE,
+    ClosingDate   DATE DEFAULT DATE '9999-12-31'       NOT NULL,
     CONSTRAINT PK_Branches
         PRIMARY KEY (BranchID),
     CONSTRAINT CK_Branches_PostCode
-        CHECK (REGEXP_LIKE(PostCode, '^[0-9]{5}$'))
+        CHECK (REGEXP_LIKE(PostCode, '^[0-9]{5}$')),
+    CONSTRAINT CK_Branches_ClosingDate
+        CHECK (ClosingDate >= OpeningDate)
 );
 
 
@@ -304,7 +306,7 @@ CREATE TABLE Staffs (
     Email         VARCHAR2(255)                       NOT NULL,
     PhoneNo       VARCHAR2(20)                        NOT NULL,
     HireDate      DATE                                NOT NULL,
-    ResignedDate  DATE,
+    ResignedDate  DATE DEFAULT DATE '9999-12-31'       NOT NULL,
     BranchID      VARCHAR2(10)                        NOT NULL,
     CONSTRAINT PK_Staffs
         PRIMARY KEY (StaffID),
@@ -322,6 +324,8 @@ CREATE TABLE Staffs (
         ),
     CONSTRAINT CK_Staffs_Phone
         CHECK (REGEXP_LIKE(PhoneNo, '^[+]60[0-9]{8,10}$')),
+    CONSTRAINT CK_Staffs_ResignedDate
+        CHECK (ResignedDate >= HireDate),
     CONSTRAINT FK_Staffs_Branch
         FOREIGN KEY (BranchID)
         REFERENCES Branches (BranchID)
