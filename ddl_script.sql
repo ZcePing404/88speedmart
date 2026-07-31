@@ -133,13 +133,11 @@ CREATE TABLE Branches (
     State          VARCHAR2(80)                        NOT NULL,
     PostCode       VARCHAR2(5)                         NOT NULL,
     OpeningDate    DATE                                NOT NULL,
-    Status         VARCHAR2(15)   DEFAULT 'ACTIVE'     NOT NULL,
+    ClosingDate    DATE,
     CONSTRAINT PK_Branches
         PRIMARY KEY (BranchID),
     CONSTRAINT CK_Branches_PostCode
-        CHECK (REGEXP_LIKE(PostCode, '^[0-9]{5}$')),
-    CONSTRAINT CK_Branches_Status
-        CHECK (Status IN ('ACTIVE', 'INACTIVE'))
+        CHECK (REGEXP_LIKE(PostCode, '^[0-9]{5}$'))
 );
 
 
@@ -309,7 +307,7 @@ CREATE TABLE Staffs (
     Email         VARCHAR2(255)                       NOT NULL,
     PhoneNo       VARCHAR2(20)                        NOT NULL,
     HireDate      DATE                                NOT NULL,
-    Status        VARCHAR2(15)   DEFAULT 'ACTIVE'     NOT NULL,
+    ResignedDate  DATE,
     BranchID      VARCHAR2(10)                        NOT NULL,
     CONSTRAINT PK_Staffs
         PRIMARY KEY (StaffID),
@@ -327,8 +325,6 @@ CREATE TABLE Staffs (
         ),
     CONSTRAINT CK_Staffs_Phone
         CHECK (REGEXP_LIKE(PhoneNo, '^[+]60[0-9]{8,10}$')),
-    CONSTRAINT CK_Staffs_Status
-        CHECK (Status IN ('ACTIVE', 'ON LEAVE', 'RESIGNED')),
     CONSTRAINT FK_Staffs_Branch
         FOREIGN KEY (BranchID)
         REFERENCES Branches (BranchID)
@@ -366,10 +362,9 @@ CREATE TABLE Items (
 CREATE TABLE Stocks (
     BranchID         VARCHAR2(10)                       NOT NULL,
     ItemID           VARCHAR2(10)                       NOT NULL,
-    QuantityOnHand   NUMBER(12)   DEFAULT 0           NOT NULL,
-    ReorderLevel     NUMBER(12)   		            NOT NULL,
-    ReorderQuantity  NUMBER(12)    		            NOT NULL,
-    LastUpdated      DATE           DEFAULT SYSDATE     NOT NULL,
+    QuantityOnHand   NUMBER(12)   DEFAULT 0             NOT NULL,
+    ReorderLevel     NUMBER(12)   		                NOT NULL,
+    ReorderQuantity  NUMBER(12)    		                NOT NULL,
     CONSTRAINT PK_Stocks
         PRIMARY KEY (BranchID, ItemID),
     CONSTRAINT CK_Stocks_QtyOnHand
