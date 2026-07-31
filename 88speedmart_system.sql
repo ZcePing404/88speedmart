@@ -165,7 +165,25 @@ END;
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
-    DBMS_OUTPUT.PUT_LINE('Inserting Customer data');
+    DBMS_OUTPUT.PUT_LINE('Inserting Return Requests data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ZhenHao/return_request_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Feedback data');
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+END;
+/
+
+@@ZhenHao/feedback_inserts.sql
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('==========================================');
+    DBMS_OUTPUT.PUT_LINE('Inserting Point Transactions data');
     DBMS_OUTPUT.PUT_LINE('==========================================');
 END;
 /
