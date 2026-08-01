@@ -259,7 +259,7 @@ CREATE TABLE Member_Profiles (
     CONSTRAINT CK_Member_Profile_Points
         CHECK (PointsBalance >= 0),
     CONSTRAINT CK_Member_Profile_Status
-        CHECK (Status IN ('ACTIVE', 'EXPIRED', 'SUSPENDED')),
+        CHECK (Status IN ('ACTIVE', 'EXPIRED')),
     CONSTRAINT FK_Member_Profile_Cust
         FOREIGN KEY (CustomerID)
         REFERENCES Customers (CustomerID),
