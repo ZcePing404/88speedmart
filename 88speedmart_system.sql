@@ -24,7 +24,7 @@ BEGIN
 END;
 /
 
-@@ZcePing/customer_inserts.sql
+@@"ZcePing/customer_inserts.sql"
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -61,7 +61,7 @@ BEGIN
 END;
 /
 
-@@ShengJie/suppliers_inserts.sql
+@@ShengJie/Inserts/suppliers_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -79,7 +79,7 @@ BEGIN
 END;
 /
 
-@@ShengJie/delivery_companies_inserts.sql
+@@ShengJie/Inserts/delivery_companies_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -134,7 +134,7 @@ BEGIN
 END;
 /
 
-@@ShengJie/purchase_orders_inserts.sql
+@@ShengJie/Inserts/purchase_orders_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -143,7 +143,7 @@ BEGIN
 END;
 /
 
-@@ShengJie/purchase_order_items_inserts.sql
+@@ShengJie/Inserts/purchase_order_items_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -197,7 +197,7 @@ BEGIN
 END;
 /
 
-@@ShengJie/deliveries_inserts.sql
+@@ShengJie/Inserts/deliveries_inserts.sql
 
 COMMIT;
 
