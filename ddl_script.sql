@@ -335,16 +335,19 @@ CREATE TABLE Staffs (
 CREATE TABLE Items (
     ItemID              VARCHAR2(10)                         NOT NULL,
     ItemName            VARCHAR2(150)                        NOT NULL,
-    UnitPrice           NUMBER(10,2)                         NOT NULL,
     UnitMeasure         VARCHAR2(20)                         NOT NULL,
     Description         VARCHAR2(500),
     IsHalal             CHAR(1)         DEFAULT 'N'          NOT NULL,
     IsMyKasihEligible   CHAR(1)         DEFAULT 'N'          NOT NULL,
-    CategoryID          VARCHAR2(10)                          NOT NULL,
+    CategoryID          VARCHAR2(10)                         NOT NULL,
+    SellingUnitPrice    NUMBER(10,2)                         NOT NULL,
+    PurchaseUnitPrice   NUMBER(10,2)                         NOT NULL,
     CONSTRAINT PK_Items
         PRIMARY KEY (ItemID),
-    CONSTRAINT CK_Items_UnitPrice
-        CHECK (UnitPrice >= 0),
+    CONSTRAINT CK_Items_SellingUnitPrice
+        CHECK (SellingUnitPrice >= 0),
+    CONSTRAINT CK_Items_PurchaseUnitPrice
+        CHECK (PurchaseUnitPrice >= 0),
     CONSTRAINT CK_Items_UnitMeasure
         CHECK (UnitMeasure IN ('BAG', 'BOTTLE', 'BOX', 'CAN', 'TIN', 'PACK', 'PCS')),
     CONSTRAINT CK_Items_IsHalal
