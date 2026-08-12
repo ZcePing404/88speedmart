@@ -340,8 +340,8 @@ CREATE TABLE Items (
     IsHalal             CHAR(1)         DEFAULT 'N'          NOT NULL,
     IsMyKasihEligible   CHAR(1)         DEFAULT 'N'          NOT NULL,
     CategoryID          VARCHAR2(10)                         NOT NULL,
-    SellingUnitPrice    NUMBER(10,2)                         NOT NULL,
-    PurchaseUnitPrice   NUMBER(10,2)                         NOT NULL,
+    SellingUnitPrice    NUMBER(12,2)                         NOT NULL,
+    PurchaseUnitPrice   NUMBER(12,2)                         NOT NULL,
     CONSTRAINT PK_Items
         PRIMARY KEY (ItemID),
     CONSTRAINT CK_Items_SellingUnitPrice
