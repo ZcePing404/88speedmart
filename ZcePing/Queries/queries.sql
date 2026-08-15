@@ -2,8 +2,8 @@ SET DEFINE ON
 SET VERIFY OFF
 SET FEEDBACK ON
 SET HEADING ON
-SET PAGESIZE 50
-SET LINESIZE 150
+SET PAGESIZE 300
+SET LINESIZE 140
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET TAB OFF
 SET TRIMSPOOL ON
@@ -120,13 +120,10 @@ CREATE INDEX IDX_ZP_ORDER_CUST_DATE
 -- ============================================================
 
 PROMPT
-PROMPT TASK 4 - QUERY 1
 PROMPT MEMBERSHIP TIER CUSTOMER VALUE AND BRANCH PERFORMANCE
 PROMPT
 PROMPT Management level: STRATEGIC
-PROMPT Purpose:
-PROMPT Compare member value across branches using sales, purchase frequency,
-PROMPT voucher usage and point-redemption participation.
+PROMPT Purpose: Compare member value across branches using sales, purchase frequency, voucher usage and point-redemption participation.
 PROMPT
 
 ACCEPT p_start_date CHAR DEFAULT '2025-01-01' -
@@ -295,15 +292,12 @@ CLEAR COLUMNS
 -- Which branches have stronger/weaker repeat MyKasih participation,
 -- and how important are MyKasih orders to branch sales?
 -- ============================================================
-
+SET LINESIZE 120
 PROMPT
-PROMPT TASK 4 - QUERY 2
 PROMPT MYKASIH BRANCH UTILIZATION AND BENEFICIARY ENGAGEMENT
 PROMPT
 PROMPT Management level: TACTICAL
-PROMPT Purpose:
-PROMPT Compare branch MyKasih participation using beneficiary reach,
-PROMPT repeat usage, subsidy value and contribution to branch sales.
+PROMPT Purpose: Compare branch MyKasih participation using beneficiary reach, repeat usage, subsidy value and contribution to branch sales.
 PROMPT
 
 ACCEPT p_mk_start_date CHAR DEFAULT '2025-01-01' -
