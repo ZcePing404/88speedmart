@@ -24,7 +24,7 @@ BEGIN
 END;
 /
 
-@@"ZcePing/customer_inserts.sql"
+@@"ZcePing/Inserts/customer_inserts.sql"
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -33,7 +33,7 @@ BEGIN
 END;
 /
 
-@@ZcePing/member_tier_inserts.sql
+@@ZcePing/Inserts/member_tier_inserts.sql
 
 
 BEGIN
@@ -88,7 +88,7 @@ BEGIN
 END;
 /
 
-@@ZcePing/member_profile_inserts.sql
+@@ZcePing/Inserts/member_profile_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -97,7 +97,7 @@ BEGIN
 END;
 /
 
-@@ZcePing/mykasih_beneficiaries_inserts.sql
+@@ZcePing/Inserts/mykasih_beneficiaries_inserts.sql
 
 
 BEGIN
@@ -188,7 +188,7 @@ BEGIN
 END;
 /
 
-@@ZcePing/point_transaction_inserts.sql
+@@ZcePing/Inserts/point_transaction_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
