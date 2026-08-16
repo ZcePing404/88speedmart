@@ -1,4 +1,5 @@
 SET SERVEROUTPUT ON SIZE UNLIMITED
+SET LINESIZE 200
 
 
 -- ============================================================
@@ -174,7 +175,7 @@ BEGIN
                 LPAD(TO_CHAR(t.Points, 'S9999990'), 9) || '  ' ||
                 RPAD(NVL(t.OrderID, '-'), 12) ||
                 RPAD(NVL(t.VoucherID, '-'), 11) ||
-                RPAD(SUBSTR(NVL(t.Remarks, '-'), 1, 100), 100)
+                RPAD(SUBSTR(NVL(t.Remarks, '-'), 1, 130), 130)
             );
         END LOOP;
 
