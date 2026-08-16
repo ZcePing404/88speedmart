@@ -1,6 +1,4 @@
 SET SERVEROUTPUT ON SIZE UNLIMITED
-SET LINESIZE 200
-
 
 -- ============================================================
 -- REPORT 1

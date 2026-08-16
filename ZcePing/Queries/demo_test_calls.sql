@@ -1,5 +1,6 @@
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET VERIFY OFF
+SET LINESIZE 200
 
 -- Report 1: choose one member that has point activity in the period.
 PROMPT
