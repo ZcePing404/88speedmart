@@ -194,4 +194,91 @@ ORDER BY
     PerformanceRank;
 
 CLEAR COLUMNS
-TTITLE OFF
+
+-- ============================================================================
+-- VIEW: VW_SUPPLIER_MONTHLY_PERFORMANCE
+-- Purpose: Pre-aggregate supplier purchasing performance by month.
+--          Separates PO-level metrics (amount, on-time, lead time)
+--          from item-level metrics (items supplied, quantity received)
+--          to avoid fan-out from joining PO headers to line items.
+-- ============================================================================
+-- REDESIGNED VIEW: VW_SUPPLIER_MONTHLY_PERFORMANCE
+-- Changes:
+--   1. Excludes CANCELLED POs from all calculations
+--   2. Uses LEFT JOIN so suppliers with zero POs still appear
+--   3. Separates PO-level and item-level aggregation to avoid fan-out
+-- ============================================================================
+CREATE OR REPLACE VIEW VW_SUPPLIER_MONTHLY_PERFORMANCE AS
+WITH po_data AS (
+    SELECT
+        po.SupplierID,
+		po.OrderDate,
+        EXTRACT(YEAR  FROM po.OrderDate) AS OrderYear,
+        EXTRACT(MONTH FROM po.OrderDate) AS OrderMonth,
+        po.PurchaseOrderID,
+        po.TotalAmount,
+        po.ReceivedDate,
+        po.ExpectedDeliveryDate,
+        po.Status
+    FROM Purchase_Orders po
+    WHERE po.Status <> 'CANCELLED'   -- ← KEY FIX: exclude cancelled
+),
+po_agg AS (
+    SELECT
+        SupplierID,
+        OrderYear,
+        OrderMonth,
+        COUNT(PurchaseOrderID) AS POCount,
+        SUM(TotalAmount)       AS TotalAmount,
+        COUNT(CASE
+            WHEN ReceivedDate IS NOT NULL THEN 1
+        END) AS ReceivedPOCount,
+        COUNT(CASE
+            WHEN ReceivedDate IS NOT NULL
+                 AND ExpectedDeliveryDate IS NOT NULL
+                 AND ReceivedDate <= ExpectedDeliveryDate
+            THEN 1
+        END) AS OnTimePOCount,
+        AVG(CASE
+            WHEN ReceivedDate IS NOT NULL
+                 AND ExpectedDeliveryDate IS NOT NULL
+            THEN ReceivedDate - ExpectedDeliveryDate
+        END) AS AvgLeadTimeVariance
+    FROM po_data
+    GROUP BY SupplierID, OrderYear, OrderMonth
+),
+item_agg AS (
+    SELECT
+        po.SupplierID,
+        EXTRACT(YEAR  FROM po.OrderDate) AS OrderYear,
+        EXTRACT(MONTH FROM po.OrderDate) AS OrderMonth,
+        COUNT(DISTINCT poi.ItemID) AS DistinctItemsSupplied,
+        SUM(poi.QuantityReceived)  AS TotalQtyReceived
+    FROM po_data po
+    JOIN Purchase_Order_Items poi
+      ON poi.PurchaseOrderID = po.PurchaseOrderID
+    GROUP BY po.SupplierID,
+             EXTRACT(YEAR  FROM po.OrderDate),
+             EXTRACT(MONTH FROM po.OrderDate)
+)
+SELECT
+    s.SupplierID,
+    s.SupplierName,
+    s.Status       AS SupplierStatus,
+    pa.OrderYear,
+    pa.OrderMonth,
+    NVL(pa.POCount, 0)              AS POCount,
+    NVL(pa.TotalAmount, 0)          AS TotalAmount,
+    NVL(pa.ReceivedPOCount, 0)      AS ReceivedPOCount,
+    NVL(pa.OnTimePOCount, 0)        AS OnTimePOCount,
+    pa.AvgLeadTimeVariance,
+    NVL(ia.DistinctItemsSupplied, 0) AS DistinctItemsSupplied,
+    NVL(ia.TotalQtyReceived, 0)      AS TotalQtyReceived
+FROM Suppliers s
+-- LEFT JOIN ensures INACTIVE suppliers with no POs still appear
+LEFT JOIN po_agg pa
+  ON s.SupplierID = pa.SupplierID
+LEFT JOIN item_agg ia
+  ON s.SupplierID = ia.SupplierID
+ AND pa.OrderYear  = ia.OrderYear
+ AND pa.OrderMonth = ia.OrderMonth;
