@@ -67,6 +67,16 @@ EXCEPTION
 END;
 /
 
+DECLARE
+    e_seq_not_exist EXCEPTION;
+    PRAGMA EXCEPTION_INIT(e_seq_not_exist, -2289);
+BEGIN
+    EXECUTE IMMEDIATE 'DROP SEQUENCE SEQ_TRACKING_NO';
+EXCEPTION
+    WHEN e_seq_not_exist THEN
+        NULL;
+END;
+/
 
 
 -- ============================================================================
@@ -127,9 +137,7 @@ END;
 
 
 
--- ============================================================================
--- 2. CREATE INDEXES IF NOT EXISTS
--- ============================================================================
+-- CREATE INDEXES IF NOT EXISTS
 
 DECLARE
     v_count NUMBER;
@@ -166,11 +174,7 @@ END;
 
 
 
--- ============================================================================
--- 3. CREATE OBJECT TYPES FOR PURCHASE ORDER LINES
--- ============================================================================
--- This allows SP_CREATE_PURCHASE_ORDER to accept multiple PO lines in one call.
--- ============================================================================
+-- CREATE OBJECT TYPES FOR PURCHASE ORDER LINES
 
 CREATE OR REPLACE TYPE T_PO_LINE_ITEM AS OBJECT (
     ItemID          VARCHAR2(10),
@@ -185,10 +189,12 @@ CREATE OR REPLACE TYPE T_PO_LINE_ITEM_LIST AS TABLE OF T_PO_LINE_ITEM;
 
 
 -- ============================================================================
--- 4. STORED PROCEDURE 1: SP_CREATE_PURCHASE_ORDER
+-- STORED PROCEDURE 1: SP_CREATE_PURCHASE_ORDER
 -- ============================================================================
 -- Purpose:
 --   Create one Purchase Order header and its line items.
+--
+-- (Write the workflow)
 --
 -- Validation:
 --   - Supplier must exist and must be ACTIVE.
@@ -1000,3 +1006,4 @@ END SP_ASSIGN_DELIVERY_TO_ORDER;
 /
 
 SHOW ERRORS PROCEDURE SP_ASSIGN_DELIVERY_TO_ORDER;
+

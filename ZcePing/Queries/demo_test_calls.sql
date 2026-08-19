@@ -1,5 +1,6 @@
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET VERIFY OFF
+SET LINESIZE 200
 
 -- Report 1: choose one member that has point activity in the period.
 PROMPT
@@ -181,7 +182,7 @@ BEGIN
     v_before := FN_GET_POINT_BALANCE('&p_member_id');
 
     v_txn_id :=
-        'PT' || LPAD(SEQ_ZP_REFERENCE.NEXTVAL, 8, '0');
+        'PT' || LPAD(SEQ_POINT_TRANSACTION_ID.NEXTVAL, 8, '0');
 
     INSERT INTO Point_Transactions (
         PointTransactionID,

@@ -43,7 +43,7 @@ BEGIN
 END;
 /
 
-@@WanJin/branch_inserts.sql
+@@WanJin/Inserts/branch_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -52,7 +52,7 @@ BEGIN
 END;
 /
 
-@@WanJin/product_category_inserts.sql
+@@WanJin/Inserts/product_category_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -107,7 +107,7 @@ BEGIN
 END;
 /
 
-@@WanJin/staff_inserts.sql
+@@WanJin/Inserts/staff_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -116,7 +116,7 @@ BEGIN
 END;
 /
 
-@@WanJin/item_inserts.sql
+@@WanJin/Inserts/item_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -125,7 +125,7 @@ BEGIN
 END;
 /
 
-@@WanJin/stock_inserts.sql
+@@WanJin/Inserts/stock_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
