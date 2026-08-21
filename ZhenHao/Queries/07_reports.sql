@@ -1,0 +1,273 @@
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET ECHO OFF
+
+PROMPT ============================================================
+PROMPT 07 - ON-DEMAND REPORT PROCEDURES WITH NESTED CURSORS
+PROMPT ============================================================
+
+-- =================================================================
+-- REPORT 1: Voucher performance by branch.
+-- Nested cursor design:
+--   Outer cursor = voucher summary
+--   Inner cursor = branch details for the current voucher
+-- =================================================================
+CREATE OR REPLACE PROCEDURE PR_RPT_VOUCHER_PERFORMANCE (
+    p_start_date IN DATE,
+    p_end_date   IN DATE
+) AS
+    CURSOR c_vouchers IS
+        SELECT
+            VoucherID,
+            VoucherName,
+            COUNT(*) AS OrdersUsed,
+            SUM(SubtotalAmount) AS GrossSales,
+            SUM(VoucherDiscountAmount) AS DiscountGiven,
+            SUM(GrandTotal) AS NetSales
+        FROM VW_VOUCHER_ORDER_DETAILS
+        WHERE OrderDateTime >= p_start_date
+          AND OrderDateTime < p_end_date + 1
+          AND PaymentStatus = 'PAID'
+          AND OrderStatus <> 'CANCELLED'
+        GROUP BY VoucherID, VoucherName
+        ORDER BY SUM(GrandTotal) DESC;
+
+    CURSOR c_branches (
+        cp_voucher_id Vouchers.VoucherID%TYPE
+    ) IS
+        SELECT
+            BranchID,
+            BranchName,
+            COUNT(*) AS Uses,
+            SUM(GrandTotal) AS NetSales,
+            SUM(VoucherDiscountAmount) AS DiscountGiven
+        FROM VW_VOUCHER_ORDER_DETAILS
+        WHERE VoucherID = cp_voucher_id
+          AND OrderDateTime >= p_start_date
+          AND OrderDateTime < p_end_date + 1
+          AND PaymentStatus = 'PAID'
+          AND OrderStatus <> 'CANCELLED'
+        GROUP BY BranchID, BranchName
+        ORDER BY SUM(GrandTotal) DESC;
+
+    v_found BOOLEAN := FALSE;
+BEGIN
+    IF p_start_date IS NULL OR p_end_date IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20041, 'Report dates cannot be NULL.');
+    END IF;
+
+    IF p_end_date < p_start_date THEN
+        RAISE_APPLICATION_ERROR(
+            -20042,
+            'End date cannot be earlier than start date.'
+        );
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE(RPAD('=', 90, '='));
+    DBMS_OUTPUT.PUT_LINE(
+        'VOUCHER PERFORMANCE BY BRANCH REPORT'
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        'Period: ' || TO_CHAR(p_start_date, 'DD-MON-YYYY') ||
+        ' to ' || TO_CHAR(p_end_date, 'DD-MON-YYYY')
+    );
+    DBMS_OUTPUT.PUT_LINE(RPAD('=', 90, '='));
+
+    FOR v IN c_vouchers LOOP
+        v_found := TRUE;
+
+        DBMS_OUTPUT.PUT_LINE(CHR(10) ||
+            'Voucher: ' || v.VoucherID || ' - ' || v.VoucherName
+        );
+        DBMS_OUTPUT.PUT_LINE(
+            'Overall Uses: ' || v.OrdersUsed ||
+            ' | Gross Sales: RM ' ||
+            TO_CHAR(v.GrossSales, 'FM999G999G999G990D00') ||
+            ' | Discount: RM ' ||
+            TO_CHAR(v.DiscountGiven, 'FM999G999G999G990D00') ||
+            ' | Net Sales: RM ' ||
+            TO_CHAR(v.NetSales, 'FM999G999G999G990D00')
+        );
+        DBMS_OUTPUT.PUT_LINE(RPAD('-', 90, '-'));
+        DBMS_OUTPUT.PUT_LINE(
+            RPAD('Branch', 32) ||
+            LPAD('Uses', 10) ||
+            LPAD('Net Sales (RM)', 22) ||
+            LPAD('Discount (RM)', 22)
+        );
+        DBMS_OUTPUT.PUT_LINE(RPAD('-', 90, '-'));
+
+        FOR b IN c_branches(v.VoucherID) LOOP
+            DBMS_OUTPUT.PUT_LINE(
+                RPAD(SUBSTR(b.BranchName, 1, 30), 32) ||
+                LPAD(TO_CHAR(b.Uses), 10) ||
+                LPAD(
+                    TO_CHAR(b.NetSales, 'FM999G999G990D00'),
+                    22
+                ) ||
+                LPAD(
+                    TO_CHAR(b.DiscountGiven, 'FM999G999G990D00'),
+                    22
+                )
+            );
+        END LOOP;
+    END LOOP;
+
+    IF NOT v_found THEN
+        DBMS_OUTPUT.PUT_LINE('No voucher usage found for this period.');
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE(CHR(10) || RPAD('=', 90, '='));
+END;
+/
+
+-- =================================================================
+-- REPORT 2: Return request analysis.
+-- Nested cursor design:
+--   Outer cursor = summary by return reason
+--   Inner cursor = individual return-request details for that reason
+-- Optional p_branch_id makes this an on-demand branch report.
+-- =================================================================
+CREATE OR REPLACE PROCEDURE PR_RPT_RETURN_ANALYSIS (
+    p_start_date IN DATE,
+    p_end_date   IN DATE,
+    p_branch_id  IN Branches.BranchID%TYPE DEFAULT NULL
+) AS
+    CURSOR c_reasons IS
+        SELECT
+            rr.ReturnReason,
+            COUNT(*) AS RequestCount,
+            SUM(rr.QuantityReturned) AS ReturnedQty,
+            SUM(
+                CASE
+                    WHEN rr.ResolutionType = 'REFUND'
+                     AND rr.Status = 'COMPLETED'
+                    THEN NVL(rr.RefundAmount, 0)
+                    ELSE 0
+                END
+            ) AS RefundTotal
+        FROM Return_Requests rr
+        JOIN Orders o
+          ON o.OrderID = rr.OrderID
+        WHERE rr.RequestDate >= p_start_date
+          AND rr.RequestDate < p_end_date + 1
+          AND (p_branch_id IS NULL OR o.BranchID = p_branch_id)
+        GROUP BY rr.ReturnReason
+        ORDER BY COUNT(*) DESC, rr.ReturnReason;
+
+    CURSOR c_details (
+        cp_reason Return_Requests.ReturnReason%TYPE
+    ) IS
+        SELECT
+            rr.ReturnID,
+            rr.RequestDate,
+            b.BranchName,
+            i.ItemName,
+            rr.QuantityReturned,
+            rr.Status,
+            rr.ResolutionType,
+            NVL(rr.RefundAmount, 0) AS RefundAmount
+        FROM Return_Requests rr
+        JOIN Orders o
+          ON o.OrderID = rr.OrderID
+        JOIN Branches b
+          ON b.BranchID = o.BranchID
+        JOIN Items i
+          ON i.ItemID = rr.ItemID
+        WHERE rr.ReturnReason = cp_reason
+          AND rr.RequestDate >= p_start_date
+          AND rr.RequestDate < p_end_date + 1
+          AND (p_branch_id IS NULL OR o.BranchID = p_branch_id)
+        ORDER BY rr.RequestDate, rr.ReturnID;
+
+    v_branch_name Branches.BranchName%TYPE;
+    v_found       BOOLEAN := FALSE;
+BEGIN
+    IF p_start_date IS NULL OR p_end_date IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20051, 'Report dates cannot be NULL.');
+    END IF;
+
+    IF p_end_date < p_start_date THEN
+        RAISE_APPLICATION_ERROR(
+            -20052,
+            'End date cannot be earlier than start date.'
+        );
+    END IF;
+
+    IF p_branch_id IS NOT NULL THEN
+        BEGIN
+            SELECT BranchName
+              INTO v_branch_name
+              FROM Branches
+             WHERE BranchID = p_branch_id;
+        EXCEPTION
+            WHEN NO_DATA_FOUND THEN
+                RAISE_APPLICATION_ERROR(
+                    -20053,
+                    'Branch ' || p_branch_id || ' does not exist.'
+                );
+        END;
+    ELSE
+        v_branch_name := 'ALL BRANCHES';
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE(RPAD('=', 120, '='));
+    DBMS_OUTPUT.PUT_LINE('RETURN REQUEST ANALYSIS REPORT');
+    DBMS_OUTPUT.PUT_LINE('Branch: ' || v_branch_name);
+    DBMS_OUTPUT.PUT_LINE(
+        'Period: ' || TO_CHAR(p_start_date, 'DD-MON-YYYY') ||
+        ' to ' || TO_CHAR(p_end_date, 'DD-MON-YYYY')
+    );
+    DBMS_OUTPUT.PUT_LINE(RPAD('=', 120, '='));
+
+    FOR r IN c_reasons LOOP
+        v_found := TRUE;
+
+        DBMS_OUTPUT.PUT_LINE(CHR(10) ||
+            'RETURN REASON: ' || r.ReturnReason
+        );
+        DBMS_OUTPUT.PUT_LINE(
+            'Summary -> Requests: ' || r.RequestCount ||
+            ' | Quantity: ' || r.ReturnedQty ||
+            ' | Refund: RM ' ||
+            TO_CHAR(r.RefundTotal, 'FM999G999G990D00')
+        );
+        DBMS_OUTPUT.PUT_LINE(RPAD('-', 120, '-'));
+        DBMS_OUTPUT.PUT_LINE(
+            RPAD('Return ID', 12) ||
+            RPAD('Date', 13) ||
+            RPAD('Branch', 24) ||
+            RPAD('Item', 30) ||
+            LPAD('Qty', 6) || '  ' ||
+            RPAD('Status', 12) ||
+            RPAD('Resolution', 13) ||
+            LPAD('Refund', 10)
+        );
+        DBMS_OUTPUT.PUT_LINE(RPAD('-', 120, '-'));
+
+        FOR d IN c_details(r.ReturnReason) LOOP
+            DBMS_OUTPUT.PUT_LINE(
+                RPAD(d.ReturnID, 12) ||
+                RPAD(TO_CHAR(d.RequestDate, 'DD-MON-YYYY'), 13) ||
+                RPAD(SUBSTR(d.BranchName, 1, 22), 24) ||
+                RPAD(SUBSTR(d.ItemName, 1, 28), 30) ||
+                LPAD(TO_CHAR(d.QuantityReturned), 6) || '  ' ||
+                RPAD(d.Status, 12) ||
+                RPAD(NVL(d.ResolutionType, '-'), 13) ||
+                LPAD(
+                    TO_CHAR(d.RefundAmount, 'FM999G990D00'),
+                    10
+                )
+            );
+        END LOOP;
+    END LOOP;
+
+    IF NOT v_found THEN
+        DBMS_OUTPUT.PUT_LINE('No return requests found for this selection.');
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE(CHR(10) || RPAD('=', 120, '='));
+END;
+/
+
+SHOW ERRORS PROCEDURE PR_RPT_VOUCHER_PERFORMANCE
+SHOW ERRORS PROCEDURE PR_RPT_RETURN_ANALYSIS
