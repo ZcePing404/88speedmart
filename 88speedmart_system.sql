@@ -24,7 +24,7 @@ BEGIN
 END;
 /
 
-@@"ZcePing/Inserts/customer_inserts.sql"
+@@ZcePing/Inserts/customer_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -70,7 +70,7 @@ BEGIN
 END;
 /
 
-@@ZhenHao/voucher_inserts.sql
+@@ZhenHao/Inserts/voucher_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -152,7 +152,7 @@ BEGIN
 END;
 /
 
-@@ZhenHao/order_inserts.sql
+@@ZhenHao/Inserts/order_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -161,7 +161,7 @@ BEGIN
 END;
 /
 
-@@ZhenHao/order_item_inserts.sql
+@@ZhenHao/Inserts/order_item_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -170,7 +170,7 @@ BEGIN
 END;
 /
 
-@@ZhenHao/return_request_inserts.sql
+@@ZhenHao/Inserts/return_request_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
@@ -179,7 +179,7 @@ BEGIN
 END;
 /
 
-@@ZhenHao/feedback_inserts.sql
+@@ZhenHao/Inserts/feedback_inserts.sql
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('==========================================');
