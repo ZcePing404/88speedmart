@@ -50,14 +50,7 @@ SELECT
         100 * TotalQtySupplied /
         NULLIF(SUM(TotalQtySupplied) OVER (), 0),
         2
-    ) AS CategorySupplySharePct,
-    
-    -- Percentage of this supplier's total quantity compared with all suppliers
-    ROUND(
-        100 * SUM(TotalQtySupplied) OVER (PARTITION BY SupplierID) /
-        NULLIF(SUM(TotalQtySupplied) OVER (), 0),
-        2
-    ) AS SupplierOverallSharePct
+    ) AS CategorySupplySharePct
 
 FROM received_supply;
 
@@ -105,9 +98,6 @@ SELECT
     d.DeliveredDateTime,
     d.Status,
     o.OrderDateTime,
-    o.BranchID,
-    b.BranchName,
-    b.State,
     EXTRACT(YEAR FROM o.OrderDateTime) AS OrderYear,
     EXTRACT(MONTH FROM o.OrderDateTime) AS OrderMonth,
     CASE WHEN d.Status = 'DELIVERED' THEN 1 ELSE 0 END AS IsSuccess,
@@ -119,8 +109,7 @@ SELECT
     END AS DeliveryDurationDays
 FROM DELIVERY_COMPANIES dc
 JOIN DELIVERIES d ON dc.DeliveryCompanyID = d.DeliveryCompanyID
-JOIN ORDERS o ON d.OrderID = o.OrderID
-JOIN BRANCHES b ON o.BranchID = b.BranchID;
+JOIN ORDERS o ON d.OrderID = o.OrderID;
 
 
 -- Evaluates delivery companies average delays 
