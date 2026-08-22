@@ -1,73 +1,3 @@
---An invalid test of trigger 1
-SET SERVEROUTPUT ON;
-
-DECLARE
-    v_order_id Ordered_Items.OrderID%TYPE;
-    v_item_id  Ordered_Items.ItemID%TYPE;
-    v_qty      Ordered_Items.Quantity%TYPE;
-BEGIN
-    SELECT OrderID, ItemID, Quantity
-    INTO v_order_id, v_item_id, v_qty
-    FROM Ordered_Items
-    WHERE ROWNUM = 1;
-
-    DBMS_OUTPUT.PUT_LINE('Testing TRG_VALIDATE_RETURN_QTY');
-    DBMS_OUTPUT.PUT_LINE('Order ID       : ' || v_order_id);
-    DBMS_OUTPUT.PUT_LINE('Item ID        : ' || v_item_id);
-    DBMS_OUTPUT.PUT_LINE('Purchased Qty  : ' || v_qty);
-    DBMS_OUTPUT.PUT_LINE('Attempt Return : ' || (v_qty + 1));
-    DBMS_OUTPUT.PUT_LINE('');
-
-    INSERT INTO Return_Requests (
-        ReturnID,
-        RequestDate,
-        ReturnReason,
-        QuantityReturned,
-        ResolutionType,
-        RefundAmount,
-        ProcessedDate,
-        Remarks,
-        Status,
-        OrderID,
-        ItemID,
-        StaffID
-    )
-    VALUES (
-        'TRGQTY01',
-        SYSDATE,
-        'BROKEN',
-        v_qty + 1,
-        NULL,
-        0,
-        NULL,
-        'Trigger test - excessive quantity',
-        'PENDING',
-        v_order_id,
-        v_item_id,
-        NULL
-    );
-
-    DBMS_OUTPUT.PUT_LINE(
-        'TEST FAILED: Trigger allowed excessive return quantity.'
-    );
-
-EXCEPTION
-    WHEN OTHERS THEN
-        IF SQLCODE = -20021 THEN
-            DBMS_OUTPUT.PUT_LINE('TEST PASSED');
-            DBMS_OUTPUT.PUT_LINE(
-                'Trigger correctly rejected the return.'
-            );
-            DBMS_OUTPUT.PUT_LINE('Message: ' || SQLERRM);
-        ELSE
-            DBMS_OUTPUT.PUT_LINE(
-                'Unexpected error: ' || SQLERRM
-            );
-        END IF;
-END;
-/
-
-
 --------An invalid test of trigger 2
 
 SET SERVEROUTPUT ON;
@@ -183,15 +113,14 @@ WHERE FeedbackID = 'TRGFB003';
 ROLLBACK TO before_feedback_test;
 
 
----TEST for trigger update orders
+---TEST for trigger 3
+--CHECK BEFORE INSERT
 SELECT *
 FROM Ordered_Items
 WHERE OrderID = 'O00001'
 AND ItemID = 'I0050';
 
 SAVEPOINT before_order_item_trigger_test;
-
---CHECK BEFORE INSERT
 SELECT
     OrderID,
     SubtotalAmount,
@@ -243,7 +172,7 @@ WHERE OrderID = 'O00001';
 ROLLBACK TO before_order_item_trigger_test;
 
 
--- A Completed test
+-- A Completed test for trigger 2
 ----------------
 ----------------
 ----------------

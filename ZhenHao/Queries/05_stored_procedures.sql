@@ -21,12 +21,10 @@ CREATE OR REPLACE PROCEDURE PR_CREATE_RETURN_REQUEST (
     p_remarks           IN  Return_Requests.Remarks%TYPE DEFAULT NULL,
     p_return_id         OUT Return_Requests.ReturnID%TYPE
 ) AS
-    v_ordered_qty       Ordered_Items.Quantity%TYPE;
-    v_existing_qty      NUMBER := 0;
-    v_remaining_qty     NUMBER := 0;
+    v_remaining_qty     NUMBER;
     v_order_status      Orders.OrderStatus%TYPE;
     v_reason            Return_Requests.ReturnReason%TYPE;
-    v_seq_num NUMBER;
+    v_seq_num           NUMBER;
 
     -- Custom exception type.
     e_excess_return_qty EXCEPTION;
@@ -51,36 +49,27 @@ BEGIN
 
     -- This join verifies both that the order exists and that the item
     -- actually belongs to the specified order.
-    SELECT
-        oi.Quantity,
-        o.OrderStatus
-    INTO
-        v_ordered_qty,
-        v_order_status
-    FROM Ordered_Items oi
-    JOIN Orders o
-      ON o.OrderID = oi.OrderID
-    WHERE oi.OrderID = p_order_id
-      AND oi.ItemID = p_item_id;
+    v_remaining_qty :=
+    FN_REMAINING_RETURN_QTY(
+        p_order_id,
+        p_item_id
+    );
 
-    IF v_order_status <> 'COMPLETED' THEN
-        RAISE_APPLICATION_ERROR(
-            -20003,
-            'A return can only be requested for a COMPLETED order.'
-        );
+    IF v_remaining_qty IS NULL THEN
+    RAISE_APPLICATION_ERROR(
+        -20002,
+        'Item does not exist in the specified order.'
+    );
     END IF;
 
-    -- Pending, approved and completed requests reserve returned quantity.
-    -- Rejected and cancelled requests do not count against the quantity.
-    SELECT NVL(SUM(QuantityReturned), 0)
-      INTO v_existing_qty
-      FROM Return_Requests
-     WHERE OrderID = p_order_id
-       AND ItemID = p_item_id
-       AND Status NOT IN ('REJECTED', 'CANCELLED');
 
-    v_remaining_qty := v_ordered_qty - v_existing_qty;
-
+    IF p_quantity_returned <= 0 THEN
+        RAISE_APPLICATION_ERROR(
+            -20003,
+            'Return quantity must be greater than zero.'
+        );
+    END IF;
+    
     IF p_quantity_returned > v_remaining_qty THEN
         RAISE e_excess_return_qty;
     END IF;

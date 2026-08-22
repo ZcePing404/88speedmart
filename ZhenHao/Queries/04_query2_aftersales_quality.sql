@@ -46,16 +46,15 @@ WITH branch_kpi AS (
             END
         ) AS OrdersWithReturn,
 
-        CASE
-            WHEN COUNT(*) = 0 THEN 0
-            ELSE
-                SUM(
-                    CASE
-                        WHEN v.ActiveReturnRequestCount > 0 THEN 1
-                        ELSE 0
-                    END
-                ) / COUNT(*) * 100
-        END AS ReturnRate,
+        FN_CALC_PERCENT(
+            SUM(
+                CASE
+                    WHEN v.ActiveReturnRequestCount > 0 THEN 1
+                    ELSE 0
+                END
+            ),
+            COUNT(*)
+        ) AS ReturnRate,
 
         SUM(v.ReturnRequestCount) AS ReturnRequests,
 
@@ -109,10 +108,8 @@ SELECT
 
     ReturnRequests,
 
-    TO_CHAR(
-        RefundAmount,
-        'FM999G999G990D00'
-    ) AS RefundAmount,
+    FN_FORMAT_RM(b.RefundAmount)
+        AS RefundAmount,
 
     CASE
         WHEN ItemRating IS NULL THEN 'N/A'

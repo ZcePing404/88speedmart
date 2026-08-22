@@ -1,0 +1,28 @@
+ORDER / ORDERED_ITEMS / VOUCHERS / RETURN_REQUESTS / FEEDBACKS
+SQL ASSIGNMENT FILE GUIDE
+============================================================
+RECOMMENDED RUN ORDER
+---------------------
+1. @ddl_script.sql
+2. @01_create_sequence_indexes.sql
+3. @02_create_views.sql
+4. @02A_create_functions.sql
+5. @05_stored_procedures.sql
+6. @06_triggers.sql
+7. @07_reports.sql
+
+The two management queries are interactive and are run separately:
+   @03_query1_voucher_effectiveness.sql
+   @04_query2_aftersales_quality.sql
+
+IMPORTANT DESIGN NOTE
+---------------------
+The Feedbacks table has OrderID and DeliveryID but no ItemID. Therefore,
+ITEM_QUALITY feedback can safely be analysed by order/branch, but it should
+not be claimed to identify a specific item within a multi-item order.
+
+TRANSACTION NOTE
+----------------
+The data-manipulation procedures intentionally do not COMMIT. This lets the
+caller decide whether to COMMIT or ROLLBACK the transaction after checking
+results.

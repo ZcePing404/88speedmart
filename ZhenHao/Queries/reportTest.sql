@@ -1,11 +1,3 @@
-SET SERVEROUTPUT ON SIZE UNLIMITED
-SET ECHO OFF
-
-PROMPT ============================================================
-PROMPT 08 - EXAMPLE CALLS
-PROMPT ============================================================
-
-
 EXEC PR_RPT_VOUCHER_PERFORMANCE(DATE '2025-01-01', DATE '2025-12-31');
 EXEC PR_RPT_RETURN_ANALYSIS(DATE '2025-01-01', DATE '2025-12-31');
 EXEC PR_RPT_RETURN_ANALYSIS(DATE '2025-01-01', DATE '2025-12-31', 'B001');
