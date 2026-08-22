@@ -159,11 +159,6 @@ ranked_delivery AS (
         DeliveredVolume,
         SuccessRate,
         AvgDelayDays,
-        ROW_NUMBER() OVER (
-            ORDER BY
-                SuccessRate ASC,
-                AvgDelayDays DESC NULLS LAST
-        ) AS PerformanceRank,
         CASE
             WHEN AvgDelayDays > 1.0
             THEN 'STRUGGLING'
@@ -180,7 +175,7 @@ SELECT
     CapacityStatus
 FROM ranked_delivery
 ORDER BY
-    PerformanceRank;
+    AvgDelayDays DESC;
 
 CLEAR COLUMNS
 
