@@ -1,95 +1,71 @@
 SET SERVEROUTPUT ON SIZE UNLIMITED
+
 -- ============================================================
--- TRIGGER 1 - VALIDATION / SYSTEM-WIDE POINT POLICY
+-- TRIGGER 1 - VALIDATE NEW POINT TRANSACTION
 --
--- Enforces:
+-- Point_Transactions is treated as an append-only transaction
+-- history. Normal business operations create NEW transactions;
+-- they do not edit or delete old transactions.
+--
+-- Enforces on INSERT:
 --   EARN must be positive.
 --   REDEEM / REFUND / EXPIRED must be negative.
---   Updating a transaction cannot change its MemberID.
---   INSERT / UPDATE / DELETE cannot cause a negative balance.
+--   ADJUST may be positive or negative.
+--   The member must exist.
+--   The new transaction must not make PointsBalance negative.
 -- ============================================================
 
 CREATE OR REPLACE TRIGGER TRG_VALIDATE_POINT_TRANSACTION
-BEFORE INSERT OR UPDATE OR DELETE
+BEFORE INSERT
 ON Point_Transactions
 FOR EACH ROW
 DECLARE
     v_balance Member_Profiles.PointsBalance%TYPE;
 BEGIN
-    IF INSERTING OR UPDATING THEN
-        IF :NEW.TransactionType = 'EARN'
-           AND :NEW.Points <= 0
-        THEN
-            RAISE_APPLICATION_ERROR(
-                -20020,
-                'EARN point transaction must contain positive points.'
-            );
-        END IF;
-
-        IF :NEW.TransactionType IN ('REDEEM', 'REFUND', 'EXPIRED')
-           AND :NEW.Points >= 0
-        THEN
-            RAISE_APPLICATION_ERROR(
-                -20021,
-                :NEW.TransactionType ||
-                ' point transaction must contain negative points.'
-            );
-        END IF;
+    -- EARN adds points.
+    IF :NEW.TransactionType = 'EARN'
+       AND :NEW.Points <= 0
+    THEN
+        RAISE_APPLICATION_ERROR(
+            -20020,
+            'EARN point transaction must contain positive points.'
+        );
     END IF;
 
-    IF INSERTING THEN
-        BEGIN
-            SELECT PointsBalance
-              INTO v_balance
-              FROM Member_Profiles
-             WHERE MemberID = :NEW.MemberID;
-        EXCEPTION
-            WHEN NO_DATA_FOUND THEN
-                RAISE_APPLICATION_ERROR(
-                    -20023,
-                    'Point transaction rejected: member does not exist.'
-                );
-        END;
+    -- These transaction types deduct points.
+    IF :NEW.TransactionType IN ('REDEEM', 'REFUND', 'EXPIRED')
+       AND :NEW.Points >= 0
+    THEN
+        RAISE_APPLICATION_ERROR(
+            -20021,
+            :NEW.TransactionType ||
+            ' point transaction must contain negative points.'
+        );
+    END IF;
 
-        IF v_balance + :NEW.Points < 0 THEN
-            RAISE_APPLICATION_ERROR(
-                -20022,
-                'Point transaction rejected: balance cannot become negative.'
-            );
-        END IF;
-
-    ELSIF UPDATING THEN
-        IF :NEW.MemberID <> :OLD.MemberID THEN
-            RAISE_APPLICATION_ERROR(
-                -20024,
-                'MemberID cannot be changed on an existing point transaction.'
-            );
-        END IF;
-
-        SELECT PointsBalance
+    -- Lock the member row while checking the current balance.
+    -- This also prevents two concurrent deductions from both
+    -- using the same old balance.
+    BEGIN
+        SELECT NVL(PointsBalance, 0)
           INTO v_balance
           FROM Member_Profiles
-         WHERE MemberID = :OLD.MemberID;
-
-        IF v_balance - :OLD.Points + :NEW.Points < 0 THEN
+         WHERE MemberID = :NEW.MemberID
+         FOR UPDATE;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
             RAISE_APPLICATION_ERROR(
-                -20022,
-                'Point transaction update would make the balance negative.'
+                -20023,
+                'Point transaction rejected: member does not exist.'
             );
-        END IF;
+    END;
 
-    ELSIF DELETING THEN
-        SELECT PointsBalance
-          INTO v_balance
-          FROM Member_Profiles
-         WHERE MemberID = :OLD.MemberID;
-
-        IF v_balance - :OLD.Points < 0 THEN
-            RAISE_APPLICATION_ERROR(
-                -20025,
-                'Deleting this transaction would make the balance negative.'
-            );
-        END IF;
+    -- Prevent the member balance from becoming negative.
+    IF v_balance + :NEW.Points < 0 THEN
+        RAISE_APPLICATION_ERROR(
+            -20022,
+            'Point transaction rejected: balance cannot become negative.'
+        );
     END IF;
 END;
 /
@@ -97,36 +73,21 @@ END;
 SHOW ERRORS TRIGGER TRG_VALIDATE_POINT_TRANSACTION;
 
 -- ============================================================
--- TRIGGER 2 - OPERATIONAL / AUTOMATIC BALANCE SYNCHRONISATION
+-- TRIGGER 2 - AUTOMATIC MEMBER POINT BALANCE SYNCHRONISATION
 --
--- Purpose:
---   Automatically keep Member_Profiles.PointsBalance synchronized
---   whenever Point_Transactions is INSERTed, UPDATEd or DELETEd.
---
--- This is an operational trigger, not only a validation trigger.
+-- Runs only after a valid Point_Transactions row is inserted.
+-- The validation trigger runs first. If validation fails, this
+-- trigger never executes.
 -- ============================================================
 
 CREATE OR REPLACE TRIGGER TRG_SYNC_MEMBER_POINT_BALANCE
-AFTER INSERT OR UPDATE OR DELETE
+AFTER INSERT
 ON Point_Transactions
 FOR EACH ROW
 BEGIN
-    IF INSERTING THEN
-        UPDATE Member_Profiles
-           SET PointsBalance = PointsBalance + :NEW.Points
-         WHERE MemberID = :NEW.MemberID;
-
-    ELSIF UPDATING THEN
-        UPDATE Member_Profiles
-           SET PointsBalance =
-               PointsBalance - :OLD.Points + :NEW.Points
-         WHERE MemberID = :NEW.MemberID;
-
-    ELSIF DELETING THEN
-        UPDATE Member_Profiles
-           SET PointsBalance = PointsBalance - :OLD.Points
-         WHERE MemberID = :OLD.MemberID;
-    END IF;
+    UPDATE Member_Profiles
+       SET PointsBalance = NVL(PointsBalance, 0) + :NEW.Points
+     WHERE MemberID = :NEW.MemberID;
 END;
 /
 
