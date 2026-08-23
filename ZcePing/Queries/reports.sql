@@ -32,7 +32,7 @@ IS
             v.CustomerName,
             v.TierName,
             v.MemberStatus
-        FROM VW_ZP_MEMBER_PROFILE v
+        FROM VW_MEMBER_PROFILE v
         WHERE v.MemberID = p_member_id;
 
     CURSOR c_transactions (
@@ -270,7 +270,7 @@ IS
             MAX(v.MonthlyLimitAmount) AS MonthlyLimit,
             COUNT(DISTINCT v.OrderID) AS OrderCount,
             SUM(v.MyKasihSubsidyAmount) AS UsedAmount
-        FROM VW_ZP_MYKASIH_USAGE_DETAIL v
+        FROM VW_MYKASIH_USAGE_DETAIL v
         WHERE v.BranchID = cp_branch_id
           AND v.OrderStatus = 'COMPLETED'
           AND v.PaymentStatus = 'PAID'

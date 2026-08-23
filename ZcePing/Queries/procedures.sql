@@ -4,7 +4,6 @@ SET SERVEROUTPUT ON SIZE UNLIMITED
 -- SEQUENCES
 DECLARE
     v_member_start NUMBER := 1;
-    v_point_start  NUMBER := 1;
 BEGIN
     -- Drop existing member sequence if it already exists.
     BEGIN
@@ -16,6 +15,37 @@ BEGIN
             END IF;
     END;
 
+    -- Determine next available MemberID number.
+    SELECT NVL(MAX(TO_NUMBER(SUBSTR(MemberID, 2))), 0) + 1
+      INTO v_member_start
+      FROM Member_Profiles
+     WHERE REGEXP_LIKE(MemberID, '^M[0-9]{4}$');
+
+    -- Validate MemberID range.
+    IF v_member_start > 9999 THEN
+        RAISE_APPLICATION_ERROR(
+            -20002,
+            'MemberID range M0001-M9999 has been exhausted.'
+        );
+    END IF;
+
+    -- Create member sequence.
+    EXECUTE IMMEDIATE
+        'CREATE SEQUENCE SEQ_MEMBER_ID ' ||
+        'START WITH ' || v_member_start || ' ' ||
+        'INCREMENT BY 1 ' ||
+        'MAXVALUE 9999 ' ||
+        'NOCACHE NOCYCLE';
+
+    DBMS_OUTPUT.PUT_LINE(
+        'SEQ_MEMBER_ID created. Start value = ' || v_member_start
+    );
+END;
+/
+
+DECLARE
+    v_point_start NUMBER := 1;
+BEGIN
     -- Drop existing point transaction sequence if it already exists.
     BEGIN
         EXECUTE IMMEDIATE 'DROP SEQUENCE SEQ_POINT_TRANSACTION_ID';
@@ -26,23 +56,17 @@ BEGIN
             END IF;
     END;
 
-    SELECT NVL(MAX(TO_NUMBER(SUBSTR(MemberID, 2))), 0) + 1
-      INTO v_member_start
-      FROM Member_Profiles
-     WHERE REGEXP_LIKE(MemberID, '^M[0-9]{4}$');
-
-    SELECT NVL(MAX(TO_NUMBER(SUBSTR(PointTransactionID, 3))), 0) + 1
+    -- Determine next available PointTransactionID number.
+    SELECT NVL(
+               MAX(TO_NUMBER(SUBSTR(PointTransactionID, 3))), 0) + 1
       INTO v_point_start
       FROM Point_Transactions
-     WHERE REGEXP_LIKE(PointTransactionID, '^PT[0-9]{8}$');
+     WHERE REGEXP_LIKE(
+               PointTransactionID,
+               '^PT[0-9]{8}$'
+           );
 
-    IF v_member_start > 9999 THEN
-        RAISE_APPLICATION_ERROR(
-            -20002,
-            'MemberID range M0001-M9999 has been exhausted.'
-        );
-    END IF;
-
+    -- Validate PointTransactionID range.
     IF v_point_start > 99999999 THEN
         RAISE_APPLICATION_ERROR(
             -20003,
@@ -50,19 +74,13 @@ BEGIN
         );
     END IF;
 
-    EXECUTE IMMEDIATE
-        'CREATE SEQUENCE SEQ_MEMBER_ID ' ||
-        'START WITH ' || v_member_start || ' ' ||
-        'INCREMENT BY 1 MAXVALUE 9999 NOCACHE NOCYCLE';
-
+    -- Create point transaction sequence.
     EXECUTE IMMEDIATE
         'CREATE SEQUENCE SEQ_POINT_TRANSACTION_ID ' ||
         'START WITH ' || v_point_start || ' ' ||
-        'INCREMENT BY 1 MAXVALUE 99999999 NOCACHE NOCYCLE';
-
-    DBMS_OUTPUT.PUT_LINE(
-        'SEQ_MEMBER_ID created. Start value = ' || v_member_start
-    );
+        'INCREMENT BY 1 ' ||
+        'MAXVALUE 99999999 ' ||
+        'NOCACHE NOCYCLE';
 
     DBMS_OUTPUT.PUT_LINE(
         'SEQ_POINT_TRANSACTION_ID created. Start value = ' ||
@@ -132,7 +150,7 @@ BEGIN
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
             RAISE_APPLICATION_ERROR(
-                -20010,
+                -21010,
                 'Customer ' || p_customer_id || ' does not exist.'
             );
     END;
