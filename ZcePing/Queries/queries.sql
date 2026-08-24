@@ -15,32 +15,26 @@ SET SQLBLANKLINES ON
 -- TASK 8 EXTRA EFFORT: VIEW 1 FOR QUERY 1
 -- ============================================================
 
-CREATE OR REPLACE VIEW VW_ZP_MEMBER_PROFILE AS
+CREATE OR REPLACE VIEW VW_MEMBER_PROFILE AS
 SELECT
     mp.MemberID,
     mp.CustomerID,
     c.CustomerName,
-    c.RegisteredDate,
-    mp.JoinDate,
-    mp.ExpiryDate,
-    mp.PointsBalance,
     mp.Status AS MemberStatus,
     mt.TierID,
-    mt.TierName,
-    mt.AnnualFee,
-    mt.PointRate
+    mt.TierName
 FROM Member_Profiles mp
 JOIN Customers c
-  ON c.CustomerID = mp.CustomerID
+    ON c.CustomerID = mp.CustomerID
 JOIN Member_Tiers mt
-  ON mt.TierID = mp.TierID;
+    ON mt.TierID = mp.TierID;
 
 -- ============================================================
 -- TASK 8 EXTRA EFFORT: VIEW 2 FOR QUERY 2
 -- One row per subsidised ordered item.
 -- ============================================================
 
-CREATE OR REPLACE VIEW VW_ZP_MYKASIH_USAGE_DETAIL AS
+CREATE OR REPLACE VIEW VW_MYKASIH_USAGE_DETAIL AS
 SELECT
     o.OrderID,
     CAST(o.OrderDateTime AS DATE) AS OrderDate,
@@ -54,23 +48,16 @@ SELECT
     mb.ValidFrom,
     mb.ValidUntil,
     o.BranchID,
-    o.FulfillmentType,
-    oi.ItemID,
-    i.ItemName,
-    i.CategoryID,
-    oi.Quantity,
-    oi.UnitPrice,
-    oi.MyKasihSubsidyAmount,
-    oi.LineTotal
+    oi.MyKasihSubsidyAmount
 FROM Orders o
 JOIN Customers c
-  ON c.CustomerID = o.CustomerID
+    ON c.CustomerID = o.CustomerID
 JOIN MyKasih_Beneficiaries mb
-  ON mb.CustomerID = o.CustomerID
+    ON mb.CustomerID = o.CustomerID
 JOIN Ordered_Items oi
-  ON oi.OrderID = o.OrderID
+    ON oi.OrderID = o.OrderID
 JOIN Items i
-  ON i.ItemID = oi.ItemID
+    ON i.ItemID = oi.ItemID
 WHERE oi.MyKasihSubsidyAmount > 0
   AND i.IsMyKasihEligible = 'Y';
 
@@ -80,7 +67,7 @@ WHERE oi.MyKasihSubsidyAmount > 0
 -- ============================================================
 
 BEGIN
-    EXECUTE IMMEDIATE 'DROP INDEX IDX_ZP_POINT_MEMBER_DATE';
+    EXECUTE IMMEDIATE 'DROP INDEX IDX_POINT_MEMBER_DATE';
 EXCEPTION
     WHEN OTHERS THEN
         IF SQLCODE != -1418 THEN
@@ -89,16 +76,16 @@ EXCEPTION
 END;
 /
 
-CREATE INDEX IDX_ZP_POINT_MEMBER_DATE
+CREATE INDEX IDX_POINT_MEMBER_DATE
     ON Point_Transactions (MemberID, TransactionDate);
 
 -- ============================================================
 -- TASK 8 EXTRA EFFORT: INDEX 2
--- Supports customer/date order analysis.
+-- Supports customer/date order analysis in query 1. 
 -- ============================================================
 
 BEGIN
-    EXECUTE IMMEDIATE 'DROP INDEX IDX_ZP_ORDER_CUST_DATE';
+    EXECUTE IMMEDIATE 'DROP INDEX IDX_ORDER_CUST_DATE';
 EXCEPTION
     WHEN OTHERS THEN
         IF SQLCODE != -1418 THEN
@@ -107,7 +94,7 @@ EXCEPTION
 END;
 /
 
-CREATE INDEX IDX_ZP_ORDER_CUST_DATE
+CREATE INDEX IDX_ORDER_CUST_DATE
     ON Orders (CustomerID, OrderDateTime);
 
 -- ============================================================
@@ -166,7 +153,7 @@ sales_metrics AS (
                 ELSE 0
             END
         ) AS VoucherOrders
-    FROM VW_ZP_MEMBER_PROFILE v
+    FROM VW_MEMBER_PROFILE v
     JOIN Orders o
       ON o.CustomerID = v.CustomerID
     WHERE o.OrderStatus = 'COMPLETED'
@@ -191,7 +178,7 @@ point_metrics AS (
             END
         ) AS RedeemingMembers
     FROM Point_Transactions pt
-    JOIN VW_ZP_MEMBER_PROFILE v
+    JOIN VW_MEMBER_PROFILE v
       ON v.MemberID = pt.MemberID
     JOIN Orders o
       ON o.OrderID = pt.OrderID
@@ -329,7 +316,7 @@ eligible_mykasih_orders AS (
         v.CustomerID,
         MAX(v.GrandTotal) AS GrandTotal,
         SUM(v.MyKasihSubsidyAmount) AS OrderSubsidy
-    FROM VW_ZP_MYKASIH_USAGE_DETAIL v
+    FROM VW_MYKASIH_USAGE_DETAIL v
     WHERE v.OrderStatus = 'COMPLETED'
       AND v.PaymentStatus = 'PAID'
       AND v.OrderDate >= TO_DATE('&p_mk_start_date', 'YYYY-MM-DD')
