@@ -86,8 +86,9 @@ EXCEPTION
 END FN_GET_ACTIVE_STAFF_COUNT;
 /
 
-
+-- ==================================================================================================
 -- 5. FUNCTION: Currency Formatting Function
+-- ==================================================================================================
 CREATE OR REPLACE FUNCTION FN_FORMAT_RM (
     p_amount IN NUMBER
 ) RETURN VARCHAR2 IS
