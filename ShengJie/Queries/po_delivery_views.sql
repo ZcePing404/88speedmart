@@ -5,7 +5,7 @@ SET VERIFY OFF
 SET LINESIZE 260
 SET PAGESIZE 100
 
--- View supplier category contribution and sourcing concentration
+
 CREATE OR REPLACE VIEW VW_SUPPLIER_CATEGORY_SUPPLY AS
 WITH received_supply AS (
     SELECT
@@ -45,7 +45,6 @@ SELECT
     TotalQtySupplied,
     ROUND(TotalSupplyValue, 2) AS TotalSupplyValue,
     
-    -- Percentage of this supplier-category quantity compared with all supplied quantity
     ROUND(
         100 * TotalQtySupplied /
         NULLIF(SUM(TotalQtySupplied) OVER (), 0),
@@ -55,7 +54,6 @@ SELECT
 FROM received_supply;
 
 
--- Query to utilise the VW_SUPPLIER_CATEGORY_SUPPLY
 COLUMN CategoryName     FORMAT A28
 COLUMN SupplierName		FORMAT A38
 SELECT
@@ -86,7 +84,7 @@ ORDER BY
 
 CLEAR COLUMNS
 
--- View delivery performance and capacity
+
 CREATE OR REPLACE VIEW VW_DELIVERY_PERFORMANCE AS
 SELECT 
     dc.DeliveryCompanyID,
@@ -101,7 +99,7 @@ SELECT
     EXTRACT(YEAR FROM o.OrderDateTime) AS OrderYear,
     EXTRACT(MONTH FROM o.OrderDateTime) AS OrderMonth,
     CASE WHEN d.Status = 'DELIVERED' THEN 1 ELSE 0 END AS IsSuccess,
-    -- Calculate delivery duration in days (decimal)
+
     CASE 
         WHEN d.DeliveredDateTime IS NOT NULL AND d.ScheduledDeliveryDate IS NOT NULL 
         THEN CAST(d.DeliveredDateTime AS DATE) - d.ScheduledDeliveryDate
@@ -112,7 +110,7 @@ JOIN DELIVERIES d ON dc.DeliveryCompanyID = d.DeliveryCompanyID
 JOIN ORDERS o ON d.OrderID = o.OrderID;
 
 
--- Evaluates delivery companies average delays 
+
 COLUMN PeakMonth	        FORMAT A12
 COLUMN CompanyName          FORMAT A25
 COLUMN CapacityStatus		FORMAT A20
@@ -179,19 +177,7 @@ ORDER BY
 
 CLEAR COLUMNS
 
--- ============================================================================
--- VIEW: VW_SUPPLIER_MONTHLY_PERFORMANCE
--- Purpose: Pre-aggregate supplier purchasing performance by month.
---          Separates PO-level metrics (amount, on-time, lead time)
---          from item-level metrics (items supplied, quantity received)
---          to avoid fan-out from joining PO headers to line items.
--- ============================================================================
--- REDESIGNED VIEW: VW_SUPPLIER_MONTHLY_PERFORMANCE
--- Changes:
---   1. Excludes CANCELLED POs from all calculations
---   2. Uses LEFT JOIN so suppliers with zero POs still appear
---   3. Separates PO-level and item-level aggregation to avoid fan-out
--- ============================================================================
+
 CREATE OR REPLACE VIEW VW_SUPPLIER_MONTHLY_PERFORMANCE AS
 WITH po_data AS (
     SELECT
@@ -205,7 +191,7 @@ WITH po_data AS (
         po.ExpectedDeliveryDate,
         po.Status
     FROM Purchase_Orders po
-    WHERE po.Status <> 'CANCELLED'   -- ← KEY FIX: exclude cancelled
+    WHERE po.Status <> 'CANCELLED'
 ),
 po_agg AS (
     SELECT
@@ -259,7 +245,6 @@ SELECT
     NVL(ia.DistinctItemsSupplied, 0) AS DistinctItemsSupplied,
     NVL(ia.TotalQtyReceived, 0)      AS TotalQtyReceived
 FROM Suppliers s
--- LEFT JOIN ensures INACTIVE suppliers with no POs still appear
 LEFT JOIN po_agg pa
   ON s.SupplierID = pa.SupplierID
 LEFT JOIN item_agg ia

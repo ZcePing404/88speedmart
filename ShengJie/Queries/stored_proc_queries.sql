@@ -1,10 +1,6 @@
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET DEFINE OFF
 
--- ============================================================================
--- 0. DROP OLD PROCEDURES / TYPES / SEQUENCES IF THEY EXIST
--- ============================================================================
-
 BEGIN
     EXECUTE IMMEDIATE 'DROP PROCEDURE SP_CREATE_PURCHASE_ORDER';
 EXCEPTION
@@ -79,14 +75,6 @@ END;
 /
 
 
--- ============================================================================
--- 1. CREATE SEQUENCES
--- ============================================================================
--- SEQ_PO_ID continues after the highest existing PurchaseOrderID.
--- SEQ_DELIVERY_ID continues after the highest existing DeliveryID/TrackingNo.
--- Since latest tracking number is TRK00007497, minimum next value is 7498.
--- ============================================================================
-
 DECLARE
     v_max_po           NUMBER;
     v_max_delivery_id  NUMBER;
@@ -136,9 +124,6 @@ END;
 /
 
 
-
--- CREATE INDEXES IF NOT EXISTS
-
 DECLARE
     v_count NUMBER;
 BEGIN
@@ -172,10 +157,6 @@ BEGIN
 END;
 /
 
-
-
--- CREATE OBJECT TYPES FOR PURCHASE ORDER LINES
-
 CREATE OR REPLACE TYPE T_PO_LINE_ITEM AS OBJECT (
     ItemID          VARCHAR2(10),
     QuantityOrdered NUMBER,
@@ -186,33 +167,6 @@ CREATE OR REPLACE TYPE T_PO_LINE_ITEM AS OBJECT (
 CREATE OR REPLACE TYPE T_PO_LINE_ITEM_LIST AS TABLE OF T_PO_LINE_ITEM;
 /
 
-
-
--- ============================================================================
--- STORED PROCEDURE 1: SP_CREATE_PURCHASE_ORDER
--- ============================================================================
--- Purpose:
---   Create one Purchase Order header and its line items.
---
--- (Write the workflow)
---
--- Validation:
---   - Supplier must exist and must be ACTIVE.
---   - Staff must exist.
---   - Staff must not have resigned before the PO date.
---   - Expected delivery date cannot be before order date.
---   - PO line collection cannot be empty.
---   - Item must exist.
---   - Quantity must be > 0 and whole number.
---   - UnitCost must be >= 0.
---   - Duplicate ItemID in line collection is rejected.
---   - TotalAmount is calculated from line items.
---   - Status is set to PENDING.
---
--- Exceptions:
---   - RAISE_APPLICATION_ERROR for expected date before order date.
---   - PRAGMA EXCEPTION_INIT for FK violation, e.g. invalid supplier/staff/item.
--- ============================================================================
 
 CREATE OR REPLACE PROCEDURE SP_CREATE_PURCHASE_ORDER (
     p_supplier_id             IN Suppliers.SupplierID%TYPE,
@@ -256,10 +210,6 @@ BEGIN
 
     p_new_purchase_order_id := NULL;
 
-    --------------------------------------------------------------------------
-    -- Basic mandatory-field validation
-    --------------------------------------------------------------------------
-
     IF p_supplier_id IS NULL THEN
         RAISE_APPLICATION_ERROR(-20001, 'Supplier ID is required.');
     END IF;
@@ -276,9 +226,6 @@ BEGIN
         RAISE_APPLICATION_ERROR(-20004, 'Order date is required.');
     END IF;
 
-    --------------------------------------------------------------------------
-    -- Validation: expected delivery date cannot be before order date
-    --------------------------------------------------------------------------
 
     IF p_expected_delivery_date IS NOT NULL
        AND TRUNC(p_expected_delivery_date) < TRUNC(p_order_date) THEN
@@ -287,10 +234,6 @@ BEGIN
             'Expected delivery date cannot be before order date.'
         );
     END IF;
-
-    --------------------------------------------------------------------------
-    -- Validate supplier using explicit cursor
-    --------------------------------------------------------------------------
 
     OPEN c_supplier;
     FETCH c_supplier INTO r_supplier;
@@ -313,9 +256,6 @@ BEGIN
         );
     END IF;
 
-    --------------------------------------------------------------------------
-    -- Validate staff using explicit cursor
-    --------------------------------------------------------------------------
 
     OPEN c_staff;
     FETCH c_staff INTO r_staff;
@@ -339,9 +279,6 @@ BEGIN
         );
     END IF;
 
-    --------------------------------------------------------------------------
-    -- Validation: reject duplicate ItemID inside the input collection
-    --------------------------------------------------------------------------
 
     BEGIN
         SELECT ItemID
@@ -360,12 +297,8 @@ BEGIN
         );
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
-            NULL; -- No duplicate found
+            NULL;
     END;
-
-    --------------------------------------------------------------------------
-    -- Validate each line item and calculate TotalAmount
-    --------------------------------------------------------------------------
 
     FOR r_line IN (
         SELECT ROWNUM line_no,
@@ -389,8 +322,7 @@ BEGIN
             );
         END IF;
 
-        -- Purchase_Order_Items.LineTotal check constraint expects exact QuantityOrdered * UnitCost.
-        -- To avoid rounding issues, enforce whole-number quantities.
+
         IF TRUNC(r_line.QuantityOrdered) <> r_line.QuantityOrdered THEN
             RAISE_APPLICATION_ERROR(
                 -20013,
@@ -427,19 +359,11 @@ BEGIN
 
     v_total_amount := ROUND(v_total_amount, 2);
 
-    --------------------------------------------------------------------------
-    -- Generate PurchaseOrderID
-    --------------------------------------------------------------------------
-
     SELECT SEQ_PO_ID.NEXTVAL
       INTO v_seq
       FROM dual;
 
     v_po_id := 'PO' || LPAD(TO_CHAR(v_seq), 4, '0');
-
-    --------------------------------------------------------------------------
-    -- INSERT PO header
-    --------------------------------------------------------------------------
 
     INSERT INTO Purchase_Orders (
         PurchaseOrderID,
@@ -460,10 +384,6 @@ BEGIN
         p_supplier_id,
         p_staff_id
     );
-
-    --------------------------------------------------------------------------
-    -- INSERT PO line items
-    --------------------------------------------------------------------------
 
     FOR r_line IN (
         SELECT t.ItemID,
@@ -539,36 +459,6 @@ END SP_CREATE_PURCHASE_ORDER;
 SHOW ERRORS PROCEDURE SP_CREATE_PURCHASE_ORDER;
 
 
-
--- ============================================================================
--- 5. STORED PROCEDURE 2: SP_ASSIGN_DELIVERY_TO_ORDER
--- ============================================================================
--- Purpose:
---   Assign a delivery company to a delivery-type order and create DELIVERIES row.
---
--- Actions:
---   ASSIGN          = INSERT new delivery record
---   RESCHEDULE      = UPDATE scheduled delivery date
---   DELETE_PENDING  = DELETE delivery record only if status is PENDING
---
--- Validation:
---   - Order must exist.
---   - Order must be delivery type.
---   - Order must not be cancelled.
---   - Order must not already have a delivery record for ASSIGN.
---   - Delivery company must exist and must be ACTIVE.
---   - Scheduled date cannot be before order date.
---   - Delivery fee cannot be negative.
---   - Address/city/state/postcode are required for ASSIGN.
---
--- Sequence:
---   SEQ_DELIVERY_ID generates matching DeliveryID and TrackingNo.
---   Example:
---     Sequence value 7498
---     DeliveryID  = D7498
---     TrackingNo  = TRK00007498
--- ============================================================================
-
 CREATE OR REPLACE PROCEDURE SP_ASSIGN_DELIVERY_TO_ORDER (
     p_order_id                 IN Orders.OrderID%TYPE,
     p_delivery_company_id      IN Delivery_Companies.DeliveryCompanyID%TYPE DEFAULT NULL,
@@ -635,10 +525,6 @@ BEGIN
 
     v_action := UPPER(TRIM(NVL(p_action, 'ASSIGN')));
 
-    --------------------------------------------------------------------------
-    -- Basic validation
-    --------------------------------------------------------------------------
-
     IF p_order_id IS NULL THEN
         RAISE_APPLICATION_ERROR(-20020, 'Order ID is required.');
     END IF;
@@ -650,9 +536,6 @@ BEGIN
         );
     END IF;
 
-    --------------------------------------------------------------------------
-    -- Validate order using explicit cursor
-    --------------------------------------------------------------------------
 
     OPEN c_order;
     FETCH c_order INTO r_order;
@@ -680,11 +563,6 @@ BEGIN
             'Order ' || p_order_id || ' is not a delivery-type order.'
         );
     END IF;
-
-    --------------------------------------------------------------------------
-    -- Check whether order already has delivery record
-    -- FOR UPDATE locks the delivery row if it exists.
-    --------------------------------------------------------------------------
 
     BEGIN
         SELECT DeliveryID,
@@ -717,9 +595,6 @@ BEGIN
         );
     END IF;
 
-    --------------------------------------------------------------------------
-    -- ACTION: RESCHEDULE
-    --------------------------------------------------------------------------
 
     IF v_action = 'RESCHEDULE' THEN
 
@@ -760,10 +635,6 @@ BEGIN
         );
         DBMS_OUTPUT.PUT_LINE('==================================================');
 
-    --------------------------------------------------------------------------
-    -- ACTION: DELETE_PENDING
-    --------------------------------------------------------------------------
-
     ELSIF v_action = 'DELETE_PENDING' THEN
 
         IF v_existing_status <> 'PENDING' THEN
@@ -793,9 +664,6 @@ BEGIN
         DBMS_OUTPUT.PUT_LINE('Order ID    : ' || p_order_id);
         DBMS_OUTPUT.PUT_LINE('==================================================');
 
-    --------------------------------------------------------------------------
-    -- ACTION: ASSIGN
-    --------------------------------------------------------------------------
 
     ELSE
 
@@ -830,8 +698,6 @@ BEGIN
             );
         END IF;
 
-        -- Your DDL uses NUMBER(5) postcode with a 5-digit regex check.
-        -- This validation avoids inserting a 4-digit numeric postcode.
         IF p_postcode NOT BETWEEN 10000 AND 99999 THEN
             RAISE_APPLICATION_ERROR(
                 -20036,
@@ -845,10 +711,6 @@ BEGIN
                 'Scheduled delivery date cannot be before order date.'
             );
         END IF;
-
-        ----------------------------------------------------------------------
-        -- Validate delivery company using explicit cursor
-        ----------------------------------------------------------------------
 
         OPEN c_company;
         FETCH c_company INTO r_company;
@@ -871,11 +733,6 @@ BEGIN
             );
         END IF;
 
-        ----------------------------------------------------------------------
-        -- Simple capacity retrieval for decision support
-        -- Uses IDX_DELIVERIES_COMPANY_DATE if available.
-        ----------------------------------------------------------------------
-
         SELECT COUNT(*)
           INTO v_same_day_count
           FROM Deliveries
@@ -891,9 +748,6 @@ BEGIN
             );
         END IF;
 
-        ----------------------------------------------------------------------
-        -- Generate DeliveryID and TrackingNo from same sequence value
-        ----------------------------------------------------------------------
 
         SELECT SEQ_DELIVERY_ID.NEXTVAL
           INTO v_delivery_id_seq
@@ -906,9 +760,6 @@ BEGIN
         v_delivery_id := 'D' || LPAD(TO_CHAR(v_delivery_id_seq), 4, '0');
         v_tracking_no := 'TRK' || LPAD(TO_CHAR(v_tracking_no_seq), 8, '0');
 
-        ----------------------------------------------------------------------
-        -- INSERT delivery record
-        ----------------------------------------------------------------------
 
         INSERT INTO Deliveries (
             DeliveryID,
