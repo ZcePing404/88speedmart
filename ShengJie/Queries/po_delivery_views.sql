@@ -114,6 +114,7 @@ JOIN ORDERS o ON d.OrderID = o.OrderID;
 COLUMN PeakMonth	        FORMAT A12
 COLUMN CompanyName          FORMAT A25
 COLUMN CapacityStatus		FORMAT A20
+COLUMN AvgDelayDays		    FORMAT 0.99
 
 WITH peak_month AS (
     SELECT OrderMonth
