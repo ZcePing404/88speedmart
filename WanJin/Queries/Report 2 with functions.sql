@@ -1,54 +1,3 @@
-/*==================================================================================================
-PROCEDURE DOCUMENTATION: RPT_STOCK_ANALYSIS
-====================================================================================================
-1. OVERVIEW & PURPOSE
-   This PL/SQL procedure provides a two-dimensional decision analysis system focusing on Product 
-   Categories and Branch Contributions. Unlike single-direction stock reports, it evaluates dual-sided 
-   inventory risk: understocking (low-stock deficits) and overstocking (capital tied up in excess stock). 
-   It supports optional single-branch filtering while maintaining global category performance context.
-
-2. BUSINESS INSIGHTS & OBSERVATIONS
-   * Category Health & Imbalance: Categorizes product categories by stock health (CRITICAL, OVERSTOCK, 
-     ATTENTION, HEALTHY) based on both percentage depletion/excess thresholds and capital risk exposure.
-   * Dual Financial Risk Assessment: Separates Reorder Cost (liquidity needed to restock) from Excess 
-     Stock Cost (capital tied up in overstocked units beyond 2x Reorder Level).
-   * Branch Allocation Breakdown: Analyzes which branch contributes most heavily to category imbalances, 
-     guiding cross-branch stock transfers vs. external purchasing.
-   * Granular Item Prioritization: When a specific branch is filtered, lists the top 10 items requiring 
-     immediate intervention, prioritized by stock deficit first, then overstock status.
-   * Cross-Category Branch Risk Matrix: Uses PL/SQL associative arrays to aggregate branch-level risk 
-     profiles across all analyzed categories in the final summary.
-
-3. DATABASE OBJECTS & PL/SQL CONSTRUCTS INVOLVED
-   * Tables: 
-     - Product_Categories (Category master)
-     - Items (Product master verification)
-     - Branches (Branch ID validation)
-   * Views: 
-     - VW_STOCK_BASE (Base view combining inventory, product, and branch data)
-   * Stored Functions: 
- 
-     - FN_FORMAT_RM() (Formats currency values into Malaysian Ringgit output)
-   * PL/SQL Features:
-     - Input parameter with validation and custom application error handling (-20801)
-     - Nested Cursors with parameterized inputs
-     - In-Memory Associative Arrays (t_branch_count INDEX BY VARCHAR2) for dynamic accumulation
-
-4. LOGICAL METRICS & FORMULAS
-   * Unit Cost Logic      : Unit Cost = NVL(AveragePurchaseUnitCost, PurchaseUnitPrice)
-   * Low Stock Metric     : QuantityOnHand <= ReorderLevel
-   * Overstock Metric     : QuantityOnHand > (ReorderLevel * 2)
-   * Excess Quantity      : QuantityOnHand - (ReorderLevel * 2)
-   * Reorder Cost         : Stock Deficit * Unit Cost
-   * Sales Loss        : Stock Deficit * SellingUnitPrice
-   * Excess Stock Cost    : Excess Quantity * Unit Cost
-
-   * Status Threshold Logic:
-     - CRITICAL  : Low Stock % >= 30% OR Sales Loss > 20% of Category Inventory Cost
-     - OVERSTOCK : Overstock % >= 30% OR Excess Cost > 20% of Category Inventory Cost
-     - ATTENTION : Low Stock % >= 10% OR Overstock % >= 10%
-     - HEALTHY   : Low and Overstock rates < 10%
-====================================================================================================*/
 CREATE OR REPLACE PROCEDURE RPT_STOCK_ANALYSIS(
     p_branch_id IN VARCHAR2 DEFAULT NULL
 ) IS
@@ -185,18 +134,15 @@ CREATE OR REPLACE PROCEDURE RPT_STOCK_ANALYSIS(
     v_excess_cost         NUMBER;
 
 BEGIN
-    ------------------------------------------------------------------------------------------------
+
     -- STEP 1: PARAMETER VALIDATION 
-    ------------------------------------------------------------------------------------------------
     IF p_branch_id IS NOT NULL THEN
         IF fn_is_branch_active(p_branch_id) = 0 THEN
             RAISE_APPLICATION_ERROR(-20801, 'Selected branch ID "' || p_branch_id || '" does not exist or is inactive.');
         END IF;
     END IF;
     
-    ------------------------------------------------------------------------------------------------
     -- STEP 2: REPORT HEADER
-    ------------------------------------------------------------------------------------------------
     DBMS_OUTPUT.PUT_LINE(CHR(10));
     DBMS_OUTPUT.PUT_LINE(RPAD('=', 151, '='));
     DBMS_OUTPUT.PUT_LINE('REPORT 2: CATEGORY INVENTORY HEALTH and DECISION ANALYSIS');
@@ -206,9 +152,7 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE('Purpose: Identify understocking, overstocking, financial impact and inventory priorities.');
     DBMS_OUTPUT.PUT_LINE(CHR(10));
 
-    ------------------------------------------------------------------------------------------------
     -- STEP 3: CATEGORY EVALUATION LOOP
-    ------------------------------------------------------------------------------------------------
     OPEN cat_cur;
     LOOP
         FETCH cat_cur INTO cat_rec;
@@ -406,9 +350,8 @@ BEGIN
     
     CLOSE cat_cur;
 
-    ------------------------------------------------------------------------------------------------
-    -- STEP 4: OVERALL INVENTORY POSITION
-    ------------------------------------------------------------------------------------------------
+
+    -- STEP 4: OVERALL INVENTORY SUMMARY
     DBMS_OUTPUT.PUT_LINE(RPAD('=', 151, '='));
     DBMS_OUTPUT.PUT_LINE('OVERALL INVENTORY DECISION SUMMARY');
     DBMS_OUTPUT.PUT_LINE(RPAD('=', 151, '='));
