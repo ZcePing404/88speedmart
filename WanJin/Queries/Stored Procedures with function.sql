@@ -94,7 +94,6 @@ BEGIN
         );
     END LOOP;
 
-
     -- STEP 4: EXCEPTION / EMPTY RESULT HANDLING
     IF NOT v_has_result THEN
         DBMS_OUTPUT.PUT_LINE(
@@ -125,9 +124,7 @@ BEGIN
     -- Define transaction savepoint for safe rollback in case of runtime failure
     SAVEPOINT transfer_stock;
 
-
     -- STEP 1: VALIDATE REQUIRED INPUT PARAMETERS AND BASIC LOGIC
-
     IF p_item_id IS NULL
        OR p_source_branch_id IS NULL
        OR p_destination_branch_id IS NULL
@@ -187,8 +184,7 @@ BEGIN
     END IF;
 
     -- STEP 3: MASTER ENTITY VALIDATIONS (ITEM AND BRANCHES)
-
-    -- Validate item catalog existence
+    -- Validate item existence
     SELECT COUNT(*)
     INTO v_item_count
     FROM Items
@@ -254,22 +250,12 @@ BEGIN
     WHERE BranchID = p_destination_branch_id
       AND ItemID = p_item_id;
 
-    -- Dynamic Stock Creation: Automatically insert stock record if item is new to destination branch
-    IF SQL%ROWCOUNT = 0 THEN
-        INSERT INTO Stocks (
-            BranchID,
-            ItemID,
-            QuantityOnHand,
-            ReorderLevel,
-            ReorderQuantity
-        )
-        VALUES (
-            p_destination_branch_id,
-            p_item_id,
-            p_quantity,
-            v_source_reorder_level,
-            v_source_reorder_quantity
-        );
+    -- Require Pre-Existing Records
+	IF SQL%ROWCOUNT = 0 THEN
+		RAISE_APPLICATION_ERROR(
+			-20814,
+			'Destination branch does not have an active stock record for this item.'
+		);
     END IF;
 
     -- Transaction commitment is left to the caller application context.
