@@ -11,10 +11,6 @@ SET WRAP OFF
 SET RECSEP OFF
 SET SQLBLANKLINES ON
 
--- ============================================================
--- TASK 8 EXTRA EFFORT: VIEW 1 FOR QUERY 1
--- ============================================================
-
 CREATE OR REPLACE VIEW VW_MEMBER_PROFILE AS
 SELECT
     mp.MemberID,
@@ -28,11 +24,6 @@ JOIN Customers c
     ON c.CustomerID = mp.CustomerID
 JOIN Member_Tiers mt
     ON mt.TierID = mp.TierID;
-
--- ============================================================
--- TASK 8 EXTRA EFFORT: VIEW 2 FOR QUERY 2
--- One row per subsidised ordered item.
--- ============================================================
 
 CREATE OR REPLACE VIEW VW_MYKASIH_USAGE_DETAIL AS
 SELECT
@@ -61,11 +52,6 @@ JOIN Items i
 WHERE oi.MyKasihSubsidyAmount > 0
   AND i.IsMyKasihEligible = 'Y';
 
--- ============================================================
--- TASK 8 EXTRA EFFORT: INDEX 1
--- Supports member point-history and redemption analysis.
--- ============================================================
-
 BEGIN
     EXECUTE IMMEDIATE 'DROP INDEX IDX_POINT_MEMBER_DATE';
 EXCEPTION
@@ -79,11 +65,6 @@ END;
 CREATE INDEX IDX_POINT_MEMBER_DATE
     ON Point_Transactions (MemberID, TransactionDate);
 
--- ============================================================
--- TASK 8 EXTRA EFFORT: INDEX 2
--- Supports customer/date order analysis in query 1. 
--- ============================================================
-
 BEGIN
     EXECUTE IMMEDIATE 'DROP INDEX IDX_ORDER_CUST_DATE';
 EXCEPTION
@@ -96,15 +77,6 @@ END;
 
 CREATE INDEX IDX_ORDER_CUST_DATE
     ON Orders (CustomerID, OrderDateTime);
-
--- ============================================================
--- TASK 4 - QUERY 1
--- STRATEGIC: MEMBERSHIP TIER CUSTOMER VALUE & BRANCH PERFORMANCE
---
--- Decision supported:
--- Which branches create stronger customer value and loyalty engagement
--- for VIP and Normal members?
--- ============================================================
 
 PROMPT
 PROMPT MEMBERSHIP TIER CUSTOMER VALUE AND BRANCH PERFORMANCE
@@ -271,14 +243,6 @@ CLEAR BREAKS
 TTITLE OFF
 CLEAR COLUMNS
 
--- ============================================================
--- TASK 4 - QUERY 2
--- TACTICAL: MYKASIH BRANCH UTILIZATION & BENEFICIARY ENGAGEMENT
---
--- Decision supported:
--- Which branches have stronger/weaker repeat MyKasih participation,
--- and how important are MyKasih orders to branch sales?
--- ============================================================
 SET LINESIZE 120
 PROMPT
 PROMPT MYKASIH BRANCH UTILIZATION AND BENEFICIARY ENGAGEMENT

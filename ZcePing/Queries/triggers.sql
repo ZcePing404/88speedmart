@@ -1,20 +1,5 @@
 SET SERVEROUTPUT ON SIZE UNLIMITED
 
--- ============================================================
--- TRIGGER 1 - VALIDATE NEW POINT TRANSACTION
---
--- Point_Transactions is treated as an append-only transaction
--- history. Normal business operations create NEW transactions;
--- they do not edit or delete old transactions.
---
--- Enforces on INSERT:
---   EARN must be positive.
---   REDEEM / REFUND / EXPIRED must be negative.
---   ADJUST may be positive or negative.
---   The member must exist.
---   The new transaction must not make PointsBalance negative.
--- ============================================================
-
 CREATE OR REPLACE TRIGGER TRG_VALIDATE_POINT_TRANSACTION
 BEFORE INSERT
 ON Point_Transactions
@@ -71,14 +56,6 @@ END;
 /
 
 SHOW ERRORS TRIGGER TRG_VALIDATE_POINT_TRANSACTION;
-
--- ============================================================
--- TRIGGER 2 - AUTOMATIC MEMBER POINT BALANCE SYNCHRONISATION
---
--- Runs only after a valid Point_Transactions row is inserted.
--- The validation trigger runs first. If validation fails, this
--- trigger never executes.
--- ============================================================
 
 CREATE OR REPLACE TRIGGER TRG_SYNC_MEMBER_POINT_BALANCE
 AFTER INSERT

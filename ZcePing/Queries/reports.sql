@@ -1,24 +1,5 @@
 SET SERVEROUTPUT ON SIZE UNLIMITED
 
--- ============================================================
--- REPORT 1
--- MEMBER POINT TRANSACTION STATEMENT
---
--- Type:
---   Detail + On-Demand report
---
--- Parameters:
---   Member ID, date range, rows per page
---
--- Cursor:
---   Outer member cursor
---      -> nested transaction cursor
---
--- Pagination:
---   Automatically starts a new logical page after the selected
---   number of transaction rows and repeats the page header.
--- ============================================================
-
 CREATE OR REPLACE PROCEDURE PR_MEMBER_POINT_STATEMENT (
     p_member_id      IN Member_Profiles.MemberID%TYPE,
     p_start_date     IN DATE,

@@ -158,9 +158,7 @@ UNDEFINE p_voucher_id
 UNDEFINE p_commit
 
 
--- ============================================================
 -- TRIGGER 1 DEMO: TRG_VALIDATE_POINT_TRANSACTION
--- ============================================================
 
 PROMPT
 PROMPT ============================================================
@@ -187,11 +185,7 @@ BEGIN
         RAISE_APPLICATION_ERROR(-20031, 'Demo member does not exist. Please enter an existing MemberID.');
     END IF;
 
-
-    -- ========================================================
     -- TEST 1: INVALID EARN SIGN
-    -- EXPECTED: ORA-20020
-    -- ========================================================
     DBMS_OUTPUT.PUT_LINE('--- TEST 1: ORA-20020 INVALID EARN SIGN ---');
     v_bad_txn_id := 'PT' || LPAD(SEQ_POINT_TRANSACTION_ID.NEXTVAL, 8, '0');
 
@@ -210,11 +204,7 @@ BEGIN
 
     DBMS_OUTPUT.PUT_LINE(CHR(10));
 
-
-    -- ========================================================
     -- TEST 2: INVALID REDEEM SIGN
-    -- EXPECTED: ORA-20021
-    -- ========================================================
     DBMS_OUTPUT.PUT_LINE('--- TEST 2: ORA-20021 INVALID REDEEM SIGN ---');
     v_bad_txn_id := 'PT' || LPAD(SEQ_POINT_TRANSACTION_ID.NEXTVAL, 8, '0');
 
@@ -233,12 +223,7 @@ BEGIN
 
     DBMS_OUTPUT.PUT_LINE(CHR(10));
 
-
-    -- ========================================================
     -- TEST 3: INSUFFICIENT BALANCE
-    -- MEMBER M0427 CURRENT BALANCE = 0
-    -- EXPECTED: ORA-20022
-    -- ========================================================
     DBMS_OUTPUT.PUT_LINE('--- TEST 3: ORA-20022 INSUFFICIENT BALANCE ---');
     v_bad_txn_id := 'PT' || LPAD(SEQ_POINT_TRANSACTION_ID.NEXTVAL, 8, '0');
 
@@ -260,11 +245,7 @@ BEGIN
 
     DBMS_OUTPUT.PUT_LINE(CHR(10));
 
-
-    -- ========================================================
     -- TEST 4: NON-EXISTENT MEMBER
-    -- EXPECTED: ORA-20023
-    -- ========================================================
     DBMS_OUTPUT.PUT_LINE('--- TEST 4: ORA-20023 NON-EXISTENT MEMBER ---');
     v_bad_txn_id := 'PT' || LPAD(SEQ_POINT_TRANSACTION_ID.NEXTVAL, 8, '0');
 
@@ -285,13 +266,6 @@ END;
 /
 UNDEFINE p_member_id
 
--- ============================================================
--- TRIGGER 2 DEMO: TRG_SYNC_MEMBER_POINT_BALANCE
--- This demo performs:
--- 1. Inserts a valid EARN transaction.
--- 2. Compares member balance before and after insertion.
--- 3. Confirms automatic balance synchronisation.
--- ============================================================
 
 PROMPT
 PROMPT ============================================================
@@ -315,9 +289,7 @@ DECLARE
     v_txn_id  Point_Transactions.PointTransactionID%TYPE;
     v_count   NUMBER;
 BEGIN
-    -- ========================================================
     -- VALIDATE DEMO INPUT
-    -- ========================================================
     IF &p_earn_points <= 0 THEN
         RAISE_APPLICATION_ERROR(-20030, 'Please enter a positive EARN value.');
     END IF;
@@ -328,10 +300,7 @@ BEGIN
         RAISE_APPLICATION_ERROR(-20031, 'Demo member does not exist. Please enter an existing MemberID.');
     END IF;
 
-
-    -- ========================================================
     -- TEST 1: VALID EARN / AUTOMATIC BALANCE SYNC
-    -- ========================================================
     SAVEPOINT before_sync_demo;
 
     v_before := FN_GET_POINT_BALANCE('&p_member_id');
@@ -356,10 +325,7 @@ BEGIN
 
     DBMS_OUTPUT.PUT_LINE(CHR(10));
 
-
-    -- ========================================================
     -- COMMIT / ROLLBACK DEMO TRANSACTION
-    -- ========================================================
     IF UPPER('&p_commit') = 'Y' THEN
         COMMIT;
         DBMS_OUTPUT.PUT_LINE('Demo transaction committed.');
