@@ -1,6 +1,4 @@
--- ===============================================================================================
--- 1. SUB-VIEW: FOUNDATION CATALOG & STOCK BASE
--- ===============================================================================================
+-- 1. SUB-VIEW: STOCK detail
 CREATE OR REPLACE VIEW VW_STOCK_BASE AS
 WITH BRANCH_ITEM_AVERAGE_COST AS (
     SELECT
@@ -24,13 +22,8 @@ SELECT
     PC.CategoryName,
     I.SellingUnitPrice,
     I.PurchaseUnitPrice,
-    
-    -- Pure execution metric: Returns NULL if item has no branch purchase history
     AC.AveragePurchaseUnitCost,
-    
-    -- Guaranteed non-null operational unit cost using the updated 2-parameter function
     FN_GET_EFFECTIVE_ITEM_COST(AC.AveragePurchaseUnitCost, I.PurchaseUnitPrice) AS EffectiveUnitCost,
-    
     S.QuantityOnHand,
     S.ReorderLevel,
     S.ReorderQuantity
@@ -40,11 +33,7 @@ JOIN Items I ON S.ItemID = I.ItemID
 JOIN Product_Categories PC ON I.CategoryID = PC.CategoryID
 LEFT JOIN BRANCH_ITEM_AVERAGE_COST AC ON AC.BranchID = S.BranchID AND AC.ItemID = S.ItemID;
 
--- ===============================================================================================
--- 2. MAIN VIEWS
--- ===============================================================================================
--- View 1: Low Stock Aggregated Summary (Per Branch + Category)
----------------------------------------------------------------
+-- Main View 1: Low Stock Aggregated Summary (Per Branch + Category)
 CREATE OR REPLACE VIEW VW_LOW_STOCK_DETAIL AS
 SELECT
     Base.BranchID,
@@ -66,9 +55,8 @@ GROUP BY
 HAVING COUNT(Base.ItemID) >= 3
 ORDER BY TotalReorderCost DESC;
 
-------------------------------------------
--- View 2: Complex Stock Health Analysis
-------------------------------------------
+
+-- Main View 2: Stock Health Analysis
 CREATE OR REPLACE VIEW VW_BRANCH_STOCK_HEALTH AS
 SELECT
     Base.BranchID,
