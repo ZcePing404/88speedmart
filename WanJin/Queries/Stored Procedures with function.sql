@@ -1,31 +1,13 @@
-/*====================================================================================================
-PROCEDURE DOCUMENTATION: PR_STOCK_TRANSFER_RECOMMEND
-====================================================================================================
-1. OPERATIONAL CONTEXT & PURPOSE
-   Operates as an internal decision-support advisor executed prior to initiating external vendor 
-   procurement. It identifies understocked items at a target branch and pairs them with operational 
-   branches holding surplus stock. By identifying existing internal inventory that can be relocated 
-   directly, it eliminates unnecessary purchasing costs and avoids generating redundant Purchase Orders.
 
-2. LOGIC & WORKFLOW
-   * Eligibility Validation: Validates target branch eligibility using fn_is_branch_active.
-   * Stock Matching: Performs a self-join on VW_STOCK_BASE to match target items flagged as 
-     'LOW_STOCK' against active candidate branches holding 'OVERSTOCK'.
-   * Safe Buffer Calculation: Calculates transfer amounts using LEAST(Destination Reorder Quantity, 
-     Source Excess Buffer) to ensure the releasing location retains adequate safety stock.
-   * Optimal Source Ranking: Ranks candidate source branches via ROW_NUMBER() by available surplus, 
-     outputting a single optimal internal transfer option per shortage item.
-====================================================================================================*/
+-- Procedure 1: Check the destination (to be transfered) branch low stock with the source branch over stock
 CREATE OR REPLACE PROCEDURE PR_STOCK_TRANSFER_RECOMMEND (
     p_destination_branch_id IN Branches.BranchID%TYPE
 )
 IS
     v_has_result    BOOLEAN := FALSE;
 BEGIN
-    ------------------------------------------------------------------------------------------------
-    -- STEP 1: INPUT VALIDATION AND OPERATIONAL STATUS CHECK
-    -- Validates that the requested destination branch exists and is currently active.
-    ------------------------------------------------------------------------------------------------
+
+    -- STEP 1: Validates that the requested destination branch exists and is currently active.
     IF p_destination_branch_id IS NULL THEN
         RAISE_APPLICATION_ERROR(-20801, 'Destination Branch ID is required.');
     END IF;
@@ -35,9 +17,7 @@ BEGIN
         RAISE_APPLICATION_ERROR(-20802, 'Destination branch does not exist or is closed.');
     END IF;
 
-    ------------------------------------------------------------------------------------------------
     -- STEP 2: DISPLAY REPORT HEADER
-    ------------------------------------------------------------------------------------------------
     DBMS_OUTPUT.PUT_LINE('Stock Transfer Recommendations for Branch: ' || p_destination_branch_id);
     DBMS_OUTPUT.PUT_LINE(
         RPAD('Item ID', 12) ||
@@ -49,9 +29,7 @@ BEGIN
     );
     DBMS_OUTPUT.PUT_LINE(RPAD('-', 115, '-'));
 
-    ------------------------------------------------------------------------------------------------
     -- STEP 3: MATCH DEFICIT ITEMS WITH OPTIMAL OVERSTOCKED SOURCE BRANCHES
-    ------------------------------------------------------------------------------------------------
     FOR rec IN (
         WITH TransferOptions AS (
             SELECT
@@ -61,7 +39,6 @@ BEGIN
                 D.QuantityOnHand AS DestinationQuantityOnHand,
                 D.ReorderLevel AS DestinationReorderLevel,
                 D.ReorderQuantity,
-
                 S.BranchID AS SourceBranchID,
                 S.BranchName AS SourceBranchName,
                 S.QuantityOnHand AS SourceQuantityOnHand,
@@ -73,7 +50,6 @@ BEGIN
                     S.QuantityOnHand - S.ReorderLevel
                 ) AS SuggestedTransferQuantity,
 
-                -- Rank candidate source branches by highest surplus stock buffer
                 ROW_NUMBER() OVER (
                     PARTITION BY D.BranchID, D.ItemID
                     ORDER BY
@@ -103,7 +79,7 @@ BEGIN
             SourceQuantityOnHand,
             SuggestedTransferQuantity
         FROM TransferOptions
-        WHERE SourceRank = 1  -- Filter only the top-ranked source branch per item
+        WHERE SourceRank = 1  
         ORDER BY ItemName
     )
     LOOP
@@ -119,9 +95,8 @@ BEGIN
         );
     END LOOP;
 
-    ------------------------------------------------------------------------------------------------
+
     -- STEP 4: EXCEPTION / EMPTY RESULT HANDLING
-    ------------------------------------------------------------------------------------------------
     IF NOT v_has_result THEN
         DBMS_OUTPUT.PUT_LINE(
             'No stock transfer recommendation is available for this branch.'
@@ -130,30 +105,7 @@ BEGIN
 END PR_STOCK_TRANSFER_RECOMMEND;
 /
 
-/*====================================================================================================
-PROCEDURE DOCUMENTATION: PR_STOCK_TRANSFER
-====================================================================================================
-1. OPERATIONAL CONTEXT & PURPOSE
-   Executes instant, real-time inventory adjustments directly between two active branch ledgers. 
-   Because internal store-to-store transfers occur immediately without intermediary logistics delays, 
-   this procedure bypasses formal Purchase Order creation, vendor billing, and Delivery Order 
-   paperwork—instantly synchronizing physical stock counts across locations.
-
-2. LOGIC & WORKFLOW
-   Executed under an isolated transaction SAVEPOINT (transfer_stock), enforcing multi-layered safeguards:
-   * Role-Based Security & Governance: Locks the staff record (FOR UPDATE) to verify the initiator 
-     is active, assigned to the releasing source branch, and holds an authorized role 
-     (MANAGER, ADMIN, or STOCK_STAFF).
-   * Entity & Operational Checks: Confirms product existence in the catalog and verifies that 
-     both source and destination branches are operational via fn_is_branch_active.
-   * Concurrency Locks & Buffer Protection: Locks source inventory (FOR UPDATE) and enforces physical 
-     stock availability. Crucially verifies that deducting the requested quantity will not breach 
-     the source branch's safety reorder threshold.
-   * Direct Ledger Synchronization: Simultaneously updates inventory balances by deducting stock 
-     from the source and adding to the destination. If the item is newly introduced to the destination 
-     store, dynamic UPSERT logic automatically initializes a new record in Stocks with inherited 
-     reorder threshold parameters.
-====================================================================================================*/
+-- Procedure 2 :Executes instant, real-time inventory adjustments directly between two active branch ledgers. 
 CREATE OR REPLACE PROCEDURE PR_STOCK_TRANSFER (
     p_item_id               IN VARCHAR2,
     p_source_branch_id      IN VARCHAR2,
@@ -174,9 +126,9 @@ BEGIN
     -- Define transaction savepoint for safe rollback in case of runtime failure
     SAVEPOINT transfer_stock;
 
-    ------------------------------------------------------------------------------------------------
+
     -- STEP 1: VALIDATE REQUIRED INPUT PARAMETERS AND BASIC LOGIC
-    ------------------------------------------------------------------------------------------------
+
     IF p_item_id IS NULL
        OR p_source_branch_id IS NULL
        OR p_destination_branch_id IS NULL
@@ -201,9 +153,7 @@ BEGIN
         );
     END IF;
 
-    ------------------------------------------------------------------------------------------------
     -- STEP 2: STAFF AUTHENTICATION, AUTHORIZATION AND CONCURRENCY LOCK
-    ------------------------------------------------------------------------------------------------
     BEGIN
         -- Lock staff record to verify employment status and branch assignment
         SELECT Role, BranchID, ResignedDate
@@ -216,7 +166,6 @@ BEGIN
             RAISE_APPLICATION_ERROR(-20804, 'Staff ID does not exist.');
     END;
 
-    -- Ensure staff member is currently active
     IF v_resigned_date IS NOT NULL THEN
         RAISE_APPLICATION_ERROR(
             -20805,
@@ -224,7 +173,6 @@ BEGIN
         );
     END IF;
 
-    -- Enforce role-based access permissions
     IF v_staff_role NOT IN ('MANAGER', 'ADMIN', 'STOCK_STAFF') THEN
         RAISE_APPLICATION_ERROR(
             -20806,
@@ -232,7 +180,6 @@ BEGIN
         );
     END IF;
 
-    -- Confirm staff operates from the source branch releasing inventory
     IF v_staff_branch_id <> p_source_branch_id THEN
         RAISE_APPLICATION_ERROR(
             -20807,
@@ -240,9 +187,8 @@ BEGIN
         );
     END IF;
 
-    ------------------------------------------------------------------------------------------------
     -- STEP 3: MASTER ENTITY VALIDATIONS (ITEM AND BRANCHES)
-    ------------------------------------------------------------------------------------------------
+
     -- Validate item catalog existence
     SELECT COUNT(*)
     INTO v_item_count
@@ -263,9 +209,7 @@ BEGIN
 		RAISE_APPLICATION_ERROR(-20810, 'Destination branch does not exist or is already closed.');
 	END IF;
 
-    ------------------------------------------------------------------------------------------------
     -- STEP 4: SOURCE STOCK AVAILABILITY AND SAFETY LEVEL VERIFICATION
-    ------------------------------------------------------------------------------------------------
     BEGIN
         -- Lock source stock row to ensure concurrent transactional safety
         SELECT QuantityOnHand, ReorderLevel, ReorderQuantity
@@ -300,16 +244,13 @@ BEGIN
         );
     END IF;
 
-    ------------------------------------------------------------------------------------------------
-    -- STEP 5: EXECUTE INVENTORY TRANSFER (DEDUCT AND ADD/INSERT)
-    ------------------------------------------------------------------------------------------------
-    -- Deduct stock from source branch
+
+    -- STEP 5: EXECUTE INVENTORY TRANSFER (DEDUCT AND INSERT)
     UPDATE Stocks
     SET QuantityOnHand = QuantityOnHand - p_quantity
     WHERE BranchID = p_source_branch_id
       AND ItemID = p_item_id;
 
-    -- Increment stock at destination branch
     UPDATE Stocks
     SET QuantityOnHand = QuantityOnHand + p_quantity
     WHERE BranchID = p_destination_branch_id
@@ -334,7 +275,6 @@ BEGIN
     END IF;
 
     -- Transaction commitment is left to the caller application context.
-
 EXCEPTION
     WHEN OTHERS THEN
         -- Rollback all changes to savepoint upon encountering any error
