@@ -1,4 +1,3 @@
-
 -- Procedure 1: Check the destination (to be transfered) branch low stock with the source branch over stock
 CREATE OR REPLACE PROCEDURE PR_STOCK_TRANSFER_RECOMMEND (
     p_destination_branch_id IN Branches.BranchID%TYPE
@@ -243,7 +242,6 @@ BEGIN
             'Transfer would reduce source branch stock below its reorder level.'
         );
     END IF;
-
 
     -- STEP 5: EXECUTE INVENTORY TRANSFER (DEDUCT AND INSERT)
     UPDATE Stocks
