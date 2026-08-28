@@ -1,38 +1,3 @@
-/*==================================================================================================
-PROCEDURE DOCUMENTATION: RPT_BRANCH_INVENTORY
-====================================================================================================
-1. OVERVIEW AND PURPOSE
-   This PL/SQL procedure serves as a Decision Support System (DSS) for multi-branch inventory management. 
-   It automates stock evaluation, calculates financial risk exposures, ranks purchasing priorities, 
-   and generates management recommendations across branch, category, and product levels.
-
-2. BUSINESS INSIGHTS AND OBSERVATIONS
-   * Branch Health Status: Evaluates branch operational health based on stock depletion rates, assigning 
-     statuses (CRITICAL, ATTENTION, HEALTHY) to trigger appropriate management responses.
-   * Revenue Risk Exposure: Quantifies potential lost sales opportunity caused by stock deficits.
-   * Capital Requirement: Identifies total liquidity required to reorder depleted inventory to safe levels.
-   * Category Bottlenecks: Pinpoints specific product categories suffering systemic stockouts within each branch.
-   * Priority Procurement: Isolates top 5 critical stock items per branch ranked by financial impact.
-
-3. DATABASE OBJECTS INVOLVED
-   * Views: 
-     - VW_STOCK_BASE (Encapsulates data from Branch, Inventory, Product, and Category tables).
-   * Functions: 
-     - FN_FORMAT_RM() (Custom scalar function formatting numeric values into Ringgit currency strings).
-
-4. LOGICAL METRICS AND FORMULAS
-   * Dynamic Cost Selection : Unit Cost = NVL(AveragePurchaseUnitCost, PurchaseUnitPrice)
-   * Potential Profit       : SUM(QuantityOnHand * (SellingUnitPrice - Unit Cost))
-   * Stock Deficit          : ReorderLevel - QuantityOnHand  [where QuantityOnHand < ReorderLevel]
-   * Reorder Cost           : Deficit * Unit Cost
-   * Potential Lost Revenue: Deficit * SellingUnitPrice
-   * Low-Stock Rate (%)     : (LowStockCount / TotalItems) * 100
-
-   * Decision Logic Thresholds:
-     - Low-Stock Rate >= 30% : Status = 'CRITICAL'  | Management Action = Immediate Replenishment
-     - Low-Stock Rate >= 10% : Status = 'ATTENTION' | Management Action = Prioritized Review
-     - Low-Stock Rate < 10%  : Status = 'HEALTHY'   | Management Action = Normal Monitoring 
-*/
 CREATE OR REPLACE PROCEDURE RPT_BRANCH_INVENTORY (
     p_branch_id IN VARCHAR2 DEFAULT NULL
 )
@@ -118,9 +83,7 @@ IS
     v_category_count NUMBER := 0;
 
 BEGIN
-    ------------------------------------------------------------------------------------------------
     -- STEP 1: PARAMETER VALIDATION (Applied fn_is_branch_active)
-    ------------------------------------------------------------------------------------------------
     IF p_branch_id IS NOT NULL THEN
         IF fn_is_branch_active(p_branch_id) = 0 THEN
             RAISE_APPLICATION_ERROR(
@@ -130,9 +93,7 @@ BEGIN
         END IF;
     END IF;
 
-    ------------------------------------------------------------------------------------------------
     -- STEP 2: REPORT HEADER
-    ------------------------------------------------------------------------------------------------
     DBMS_OUTPUT.PUT_LINE(CHR(10));
     DBMS_OUTPUT.PUT_LINE(RPAD('=', 158, '='));
     DBMS_OUTPUT.PUT_LINE('REPORT 1: BRANCH INVENTORY DECISION SUPPORT REPORT');
@@ -145,9 +106,7 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE('Purpose     : Identify branches, categories, and products requiring inventory action.');
     DBMS_OUTPUT.PUT_LINE(CHR(10));
 
-    ------------------------------------------------------------------------------------------------
     -- STEP 3: BRANCH ITERATION AND SUMMARY EVALUATION
-    ------------------------------------------------------------------------------------------------
     FOR branch_rec IN branch_cur LOOP
         v_branch_count := v_branch_count + 1;
 
@@ -206,9 +165,8 @@ BEGIN
             DBMS_OUTPUT.PUT_LINE('REASON: Low-stock level is healthy (below 10%).');
         END IF;
 
-        --------------------------------------------------------------------------------------------
+
         -- STEP 4: CATEGORY DEFICIT BREAKDOWN
-        --------------------------------------------------------------------------------------------
         DBMS_OUTPUT.PUT_LINE(CHR(10));
         DBMS_OUTPUT.PUT_LINE('*** [3] LOW-STOCK CATEGORY ANALYSIS ***');
         DBMS_OUTPUT.PUT_LINE(RPAD('-', 158, '-'));
@@ -238,9 +196,9 @@ BEGIN
         END IF;
         DBMS_OUTPUT.PUT_LINE(RPAD('-', 158, '-'));
 
-        --------------------------------------------------------------------------------------------
+
         -- STEP 5: TOP 5 PRIORITY REORDER PRODUCTS
-        --------------------------------------------------------------------------------------------
+
         DBMS_OUTPUT.PUT_LINE(CHR(10));
         DBMS_OUTPUT.PUT_LINE('*** [4] TOP 5 PRIORITY PRODUCTS FOR REORDER ***');
         DBMS_OUTPUT.PUT_LINE(RPAD('-', 158, '-'));
@@ -288,9 +246,7 @@ BEGIN
         DBMS_OUTPUT.PUT_LINE(CHR(10));
     END LOOP;
 
-    ------------------------------------------------------------------------------------------------
-    -- STEP 6: CORPORATE MANAGEMENT SUMMARY
-    ------------------------------------------------------------------------------------------------
+    -- STEP 6: MANAGEMENT SUMMARY
     DBMS_OUTPUT.PUT_LINE(RPAD('=', 158, '='));
     DBMS_OUTPUT.PUT_LINE('OVERALL MANAGEMENT SUMMARY');
     DBMS_OUTPUT.PUT_LINE(RPAD('=', 158, '='));
