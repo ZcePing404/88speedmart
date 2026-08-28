@@ -1,6 +1,4 @@
--- ==================================================================================================
 -- 1. FUNCTION: Branch Operational Status Checker
--- ==================================================================================================
 CREATE OR REPLACE FUNCTION FN_IS_BRANCH_ACTIVE (
     p_branch_id IN Branches.BranchID%TYPE
 ) RETURN NUMBER
@@ -26,9 +24,9 @@ EXCEPTION
 END FN_IS_BRANCH_ACTIVE;
 /
 
--- ==================================================================================================
+
 -- 2. FUNCTION: Item Unit Cost Calculation
--- ==================================================================================================
+
 -- Falls back safely to Unit Cost, then 0 to prevent NULL multiplication)
 CREATE OR REPLACE FUNCTION FN_GET_EFFECTIVE_ITEM_COST (
     p_avg_cost  IN NUMBER,
@@ -39,9 +37,7 @@ BEGIN
 END;
 /
 
--- ==================================================================================================
 -- 3. FUNCTION: Stock Health Status Categorizer
--- ==================================================================================================
 CREATE OR REPLACE FUNCTION FN_GET_STOCK_STATUS (
     p_qty_on_hand IN NUMBER,
     p_reorder_lvl IN NUMBER
@@ -58,9 +54,8 @@ BEGIN
     END IF;
 END;
 /
--- ==================================================================================================
+
 -- 4. FUNCTION: Active Staff Count Evaluator
--- ==================================================================================================
 CREATE OR REPLACE FUNCTION FN_GET_ACTIVE_STAFF_COUNT (
     p_branch_id IN Staffs.BranchID%TYPE,
     p_role      IN Staffs.Role%TYPE DEFAULT NULL
@@ -86,9 +81,7 @@ EXCEPTION
 END FN_GET_ACTIVE_STAFF_COUNT;
 /
 
--- ==================================================================================================
 -- 5. FUNCTION: Currency Formatting Function
--- ==================================================================================================
 CREATE OR REPLACE FUNCTION FN_FORMAT_RM (
     p_amount IN NUMBER
 ) RETURN VARCHAR2 IS
