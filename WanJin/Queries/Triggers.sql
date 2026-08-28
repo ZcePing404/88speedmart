@@ -1,25 +1,4 @@
-/*====================================================================================================
-TRIGGER DOCUMENTATION: TGR_BRANCH_CLOSURE
-====================================================================================================
-1. PURPOSE & OVERVIEW
-   Enforces end-to-end operational decommissioning governance when a branch is marked for closure 
-   (ClosingDate updated). The trigger performs multi-table validations to prevent premature closure 
-   and automatically purges zero-balance stock tracking records upon successful validation.
-
-2. BUSINESS RULES & SYSTEM POLICY ENFORCEMENT
-   * Rule 1: Temporal Integrity
-     - Closing Date cannot precede the branch's original Opening Date.
-   * Rule 2: Zero Inventory Policy
-     - Branch cannot close if any stock item has a positive quantity (QuantityOnHand > 0).
-   * Rule 3: Workforce Offboarding & Reassignment
-     - Branch cannot close while active staff remain assigned to it (ResignedDate IS NULL).
-   * Rule 4: Transaction & Order Schedule Lockout
-     - Branch cannot close if orders are timestamped on or after the proposed Closing Date.
-     - Branch cannot close if open, unfulfilled, or pending customer orders exist.
-   * Rule 5: Automated Inventory Record Decommissioning
-     - Upon passing all validation gates, empty inventory rows (QuantityOnHand = 0) for the branch 
-       are automatically purged to optimize database storage and prevent stale inventory references.
-====================================================================================================*/
+-- Trigger 1: Enforces end-to-end operational decommissioning governance when a branch is marked for closure (ClosingDate updated)
 CREATE OR REPLACE TRIGGER TGR_BRANCH_CLOSURE
 BEFORE UPDATE OF ClosingDate ON Branches
 FOR EACH ROW
@@ -95,47 +74,7 @@ UPDATE Branches
 SET ClosingDate = GREATEST(SYSDATE, OpeningDate)
 WHERE BranchID = 'B002';*/
 
-/*
-====================================================================================================
-2nd TRIGGER : TRG_ENSURE_MINIMAL_STAFF **But if the branch need to be closed, allow the min staff
-====================================================================================================
-PURPOSE:
-  Monitors UPDATE operations on the Staffs table to ensure operational branches maintain at least
-  1 active staff member (ResignedDate IS NULL) for every essential role (Manager, Admin, Cashier,
-  Stock Staff).
-
-TUTOR EXPLANATION / TECHNICAL HIGHLIGHTS:
-  1. WHY COMPOUND TRIGGER?
-     Traditional row-level triggers fail with "ORA-04091: Table is mutating" when querying the same 
-     table being updated (Staffs). A COMPOUND TRIGGER solves this by separating row-level tracking 
-     from statement-level aggregation.
-
-  2. 2-STAGE EXECUTION PATTERN:
-     - Stage 1 (BEFORE EACH ROW): Captures affected BranchIDs into an in-memory set (associative array).
-     - Stage 2 (AFTER STATEMENT): Executes ONCE per UPDATE statement to aggregate active staff counts 
-       and check for role shortages across all captured branches.
-
-  3. BUSINESS LOGIC & INTERACTIVE OVERRIDE:
-     - An active staff member is strictly defined as having 'ResignedDate IS NULL'.
-     - Closed branches ('ClosingDate IS NOT NULL') are automatically exempt from staff checks.
-     - If a role drops to 0 active staff, execution is BLOCKED via RAISE_APPLICATION_ERROR, 
-       instructing the user to either ROLLBACK or run 'PKG_STAFF_POLICY.enable_override' to proceed.
-	   
-	   
-PACKAGE SPECIFICATION: PKG_STAFF_POLICY
-================================================----------------====================================
-PURPOSE:
-  Provides session-level state control for staffing minimum policy enforcement.
-
-TUTOR EXPLANATION / KEY ARCHITECTURAL CONCEPT:
-  - Database triggers cannot interactively prompt a user with a "Yes/No" dialog during SQL execution.
-  - To solve this, this package stores a session variable (g_allow_override) that acts as a 
-    temporary "policy override toggle" for the current user connection.
-  - When enabled, it informs the trigger to bypass raising an error, allowing zero-staff updates.
-  
-  
-====================================================================================================
-*/
+-- TRIGGER 2: TRG_ENSURE_MINIMAL_STAFF **But if the branch need to be closed, allow the min staff
 CREATE OR REPLACE PACKAGE PKG_STAFF_POLICY IS
     PROCEDURE enable_override;
     PROCEDURE disable_override;
@@ -227,7 +166,6 @@ COMPOUND TRIGGER
                 IF v_admin < 1       THEN v_missing_roles := v_missing_roles || 'ADMIN, '; END IF;
                 IF v_cashier < 1     THEN v_missing_roles := v_missing_roles || 'CASHIER, '; END IF;
                 IF v_stock_staff < 1 THEN v_missing_roles := v_missing_roles || 'STOCK_STAFF, '; END IF;
-
                 
                 -- COMPLIANCE WARNING AND OVERRIDE CONTROL
                 IF v_missing_roles IS NOT NULL THEN
