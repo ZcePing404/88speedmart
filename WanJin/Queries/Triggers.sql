@@ -69,10 +69,10 @@ BEGIN
 END;
 /
 
-/*/-- Verification Test Query
+/* -- Verification Test Query
 UPDATE Branches
 SET ClosingDate = GREATEST(SYSDATE, OpeningDate)
-WHERE BranchID = 'B002';*/
+WHERE BranchID = 'B002'; */
 
 -- TRIGGER 2: TRG_ENSURE_MINIMAL_STAFF **But if the branch need to be closed, allow the min staff
 CREATE OR REPLACE PACKAGE PKG_STAFF_POLICY IS
