@@ -1,14 +1,3 @@
-/*==================================================================================================
-CUSTOM INDEX OPTIMIZATION SCRIPT
-====================================================================================================
-PURPOSE:
-  Enhance query performance across triggers, procedures, and analytical views by replacing full 
-  table scans with targeted index range scans and index-only lookups.
-
-DESIGN RULES:
-  1. Primary Keys are excluded as Oracle automatically generates unique B-tree indexes for PKs.
-  2. Multi-column composite indexes match the precise leading order of WHERE, JOIN, and GROUP BY clauses.
-====================================================================================================*/
 -- 1. STOCKS: Branch-Centric Thresholds & Inventory Valuation
 CREATE INDEX idx_stocks_branch_qoh_reorder 
 ON Stocks (BranchID, QuantityOnHand, ReorderLevel, ReorderQuantity);
