@@ -1,40 +1,4 @@
--- 1. SUB-VIEW: STOCK detail
-CREATE OR REPLACE VIEW VW_STOCK_BASE AS
-WITH BRANCH_ITEM_AVERAGE_COST AS (
-    SELECT
-        ST.BranchID,
-        POI.ItemID,
-        ROUND(SUM(POI.QuantityReceived * POI.UnitCost) / NULLIF(SUM(POI.QuantityReceived), 0), 2) AS AveragePurchaseUnitCost
-    FROM Purchase_Orders PO
-    JOIN Purchase_Order_Items POI ON PO.PurchaseOrderID = POI.PurchaseOrderID
-    JOIN Staffs ST ON PO.StaffID = ST.StaffID
-    WHERE PO.Status = 'RECEIVED' 
-      AND PO.ReceivedDate IS NOT NULL 
-      AND POI.QuantityReceived > 0
-    GROUP BY ST.BranchID, POI.ItemID
-)
-SELECT
-    S.BranchID,
-    B.BranchName,
-    S.ItemID,
-    I.ItemName,
-    I.CategoryID,
-    PC.CategoryName,
-    I.SellingUnitPrice,
-    I.PurchaseUnitPrice,
-    AC.AveragePurchaseUnitCost,
-    FN_GET_EFFECTIVE_ITEM_COST(AC.AveragePurchaseUnitCost, I.PurchaseUnitPrice) AS EffectiveUnitCost,
-    S.QuantityOnHand,
-    S.ReorderLevel,
-    S.ReorderQuantity
-FROM Stocks S
-JOIN Branches B ON S.BranchID = B.BranchID
-JOIN Items I ON S.ItemID = I.ItemID
-JOIN Product_Categories PC ON I.CategoryID = PC.CategoryID
-LEFT JOIN BRANCH_ITEM_AVERAGE_COST AC ON AC.BranchID = S.BranchID AND AC.ItemID = S.ItemID;
-
--- Main View 1: Low Stock Aggregated Summary (Per Branch + Category)
-CREATE OR REPLACE VIEW VW_LOW_STOCK_DETAIL AS
+-- Select Query 1: Low Stock Aggregated Summary (Per Branch + Category)
 SELECT
     Base.BranchID,
     Base.BranchName,
@@ -44,7 +8,6 @@ SELECT
     SUM(Base.ReorderLevel - Base.QuantityOnHand) AS TotalDeficitUnits,
     ROUND(SUM(Base.ReorderQuantity * Base.EffectiveUnitCost), 2) AS TotalReorderCost,
     ROUND(SUM((Base.ReorderLevel - Base.QuantityOnHand) * Base.SellingUnitPrice), 2) AS TotalPotentialSalesLost
-
 FROM VW_STOCK_BASE Base
 WHERE FN_GET_STOCK_STATUS(Base.QuantityOnHand, Base.ReorderLevel) = 'LOW_STOCK'
 GROUP BY
@@ -55,9 +18,7 @@ GROUP BY
 HAVING COUNT(Base.ItemID) >= 3
 ORDER BY TotalReorderCost DESC;
 
-
--- Main View 2: Stock Health Analysis
-CREATE OR REPLACE VIEW VW_BRANCH_STOCK_HEALTH AS
+-- Select Query 2: Stock Health
 SELECT
     Base.BranchID,
     Base.BranchName,
