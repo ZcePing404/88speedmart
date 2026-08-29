@@ -44,7 +44,7 @@ COLUMN BranchName HEADING 'BRANCH NAME' FORMAT A30
 
 SELECT BranchID, BranchName
 FROM Branches
-ORDER BY BranchName;
+ORDER BY BranchID;
 
 CLEAR COLUMNS
 

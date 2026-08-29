@@ -89,6 +89,38 @@ BEGIN
 END;
 /
 
+
+DECLARE
+    v_next_order_no NUMBER;
+BEGIN
+    SELECT NVL(
+               MAX(
+                   CASE
+                       WHEN REGEXP_LIKE(OrderID, '^O[0-9]+$')
+                       THEN TO_NUMBER(SUBSTR(OrderID, 2))
+                   END
+               ),
+               0
+           ) + 1
+      INTO v_next_order_no
+      FROM Orders;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'DROP SEQUENCE SEQ_ORDER_ID';
+    EXCEPTION
+        WHEN OTHERS THEN
+            IF SQLCODE != -2289 THEN
+                RAISE;
+            END IF;
+    END;
+
+    EXECUTE IMMEDIATE
+        'CREATE SEQUENCE SEQ_ORDER_ID ' ||
+        'START WITH ' || v_next_order_no || ' ' ||
+        'INCREMENT BY 1 NOCACHE NOCYCLE';
+END;
+/
+
 -- REUSABLE FUNCTION
 
 CREATE OR REPLACE FUNCTION FN_GET_POINT_BALANCE (
