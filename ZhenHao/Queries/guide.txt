@@ -15,14 +15,4 @@ The two management queries are interactive and are run separately:
    @03_query1_voucher_effectiveness.sql
    @04_query2_aftersales_quality.sql
 
-IMPORTANT DESIGN NOTE
----------------------
-The Feedbacks table has OrderID and DeliveryID but no ItemID. Therefore,
-ITEM_QUALITY feedback can safely be analysed by order/branch, but it should
-not be claimed to identify a specific item within a multi-item order.
 
-TRANSACTION NOTE
-----------------
-The data-manipulation procedures intentionally do not COMMIT. This lets the
-caller decide whether to COMMIT or ROLLBACK the transaction after checking
-results.

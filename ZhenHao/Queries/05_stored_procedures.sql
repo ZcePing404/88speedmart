@@ -22,7 +22,6 @@ CREATE OR REPLACE PROCEDURE PR_CREATE_RETURN_REQUEST (
     p_return_id         OUT Return_Requests.ReturnID%TYPE
 ) AS
     v_remaining_qty     NUMBER;
-    v_order_status      Orders.OrderStatus%TYPE;
     v_reason            Return_Requests.ReturnReason%TYPE;
     v_seq_num           NUMBER;
 
@@ -47,8 +46,6 @@ BEGIN
         );
     END IF;
 
-    -- This join verifies both that the order exists and that the item
-    -- actually belongs to the specified order.
     v_remaining_qty :=
     FN_REMAINING_RETURN_QTY(
         p_order_id,

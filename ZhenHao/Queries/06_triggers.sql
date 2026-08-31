@@ -79,26 +79,112 @@ END;
 --- TRIGGER 2
 
 CREATE OR REPLACE TRIGGER TRG_UPDATE_ORDER_TOTALS
-AFTER INSERT ON Ordered_Items
+AFTER INSERT OR UPDATE OR DELETE ON Ordered_Items
 FOR EACH ROW
 BEGIN
-    UPDATE Orders
-    SET
-        SubtotalAmount =
-            SubtotalAmount
-            + (:NEW.Quantity * :NEW.UnitPrice),
 
-        MyKasihSubsidyTotal =
-            MyKasihSubsidyTotal
-            + NVL(:NEW.MyKasihSubsidyAmount, 0),
+    IF INSERTING THEN
 
-        GrandTotal =
-            GrandTotal
-            + :NEW.LineTotal
+        UPDATE Orders
+        SET
+            SubtotalAmount =
+                NVL(SubtotalAmount, 0)
+                + (:NEW.Quantity * :NEW.UnitPrice),
 
-    WHERE OrderID = :NEW.OrderID;
+            MyKasihSubsidyTotal =
+                NVL(MyKasihSubsidyTotal, 0)
+                + NVL(:NEW.MyKasihSubsidyAmount, 0),
+
+            GrandTotal =
+                NVL(GrandTotal, 0)
+                + NVL(:NEW.LineTotal, 0)
+
+        WHERE OrderID = :NEW.OrderID;
+
+
+    ELSIF UPDATING THEN
+
+        IF :OLD.OrderID = :NEW.OrderID THEN
+
+            UPDATE Orders
+            SET
+                SubtotalAmount =
+                    NVL(SubtotalAmount, 0)
+                    - (:OLD.Quantity * :OLD.UnitPrice)
+                    + (:NEW.Quantity * :NEW.UnitPrice),
+
+                MyKasihSubsidyTotal =
+                    NVL(MyKasihSubsidyTotal, 0)
+                    - NVL(:OLD.MyKasihSubsidyAmount, 0)
+                    + NVL(:NEW.MyKasihSubsidyAmount, 0),
+
+                GrandTotal =
+                    NVL(GrandTotal, 0)
+                    - NVL(:OLD.LineTotal, 0)
+                    + NVL(:NEW.LineTotal, 0)
+
+            WHERE OrderID = :NEW.OrderID;
+
+        ELSE
+
+            UPDATE Orders
+            SET
+                SubtotalAmount =
+                    NVL(SubtotalAmount, 0)
+                    - (:OLD.Quantity * :OLD.UnitPrice),
+
+                MyKasihSubsidyTotal =
+                    NVL(MyKasihSubsidyTotal, 0)
+                    - NVL(:OLD.MyKasihSubsidyAmount, 0),
+
+                GrandTotal =
+                    NVL(GrandTotal, 0)
+                    - NVL(:OLD.LineTotal, 0)
+
+            WHERE OrderID = :OLD.OrderID;
+
+
+            UPDATE Orders
+            SET
+                SubtotalAmount =
+                    NVL(SubtotalAmount, 0)
+                    + (:NEW.Quantity * :NEW.UnitPrice),
+
+                MyKasihSubsidyTotal =
+                    NVL(MyKasihSubsidyTotal, 0)
+                    + NVL(:NEW.MyKasihSubsidyAmount, 0),
+
+                GrandTotal =
+                    NVL(GrandTotal, 0)
+                    + NVL(:NEW.LineTotal, 0)
+
+            WHERE OrderID = :NEW.OrderID;
+
+        END IF;
+
+    ELSIF DELETING THEN
+
+        UPDATE Orders
+        SET
+            SubtotalAmount =
+                NVL(SubtotalAmount, 0)
+                - (:OLD.Quantity * :OLD.UnitPrice),
+
+            MyKasihSubsidyTotal =
+                NVL(MyKasihSubsidyTotal, 0)
+                - NVL(:OLD.MyKasihSubsidyAmount, 0),
+
+            GrandTotal =
+                NVL(GrandTotal, 0)
+                - NVL(:OLD.LineTotal, 0)
+
+        WHERE OrderID = :OLD.OrderID;
+
+    END IF;
+
 END;
 /
 
 SHOW ERRORS TRIGGER TRG_UPDATE_ORDER_TOTALS;
+
 SHOW ERRORS TRIGGER TRG_VALIDATE_FEEDBACK

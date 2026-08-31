@@ -30,8 +30,11 @@ CREATE OR REPLACE PROCEDURE PR_RPT_VOUCHER_PERFORMANCE (
           AND OrderDateTime < p_end_date + 1
           AND PaymentStatus = 'PAID'
           AND OrderStatus <> 'CANCELLED'
-        GROUP BY VoucherID, VoucherName
-        ORDER BY SUM(GrandTotal) DESC;
+        GROUP BY
+            VoucherID,
+            VoucherName
+        ORDER BY
+            SUM(GrandTotal) DESC;
 
 
     CURSOR c_branches (
@@ -49,15 +52,25 @@ CREATE OR REPLACE PROCEDURE PR_RPT_VOUCHER_PERFORMANCE (
           AND OrderDateTime < p_end_date + 1
           AND PaymentStatus = 'PAID'
           AND OrderStatus <> 'CANCELLED'
-        GROUP BY BranchID, BranchName
-        ORDER BY SUM(GrandTotal) DESC;
+        GROUP BY
+            BranchID,
+            BranchName
+        ORDER BY
+            SUM(GrandTotal) DESC;
 
 
     v_found BOOLEAN := FALSE;
 
+
+    v_total_vouchers   NUMBER := 0;
+    v_total_uses       NUMBER := 0;
+    v_total_gross      NUMBER := 0;
+    v_total_discount   NUMBER := 0;
+    v_total_net_sales  NUMBER := 0;
+
+
 BEGIN
 
-    -- Validate report dates
     IF p_start_date IS NULL OR p_end_date IS NULL THEN
         RAISE_APPLICATION_ERROR(
             -20041,
@@ -73,8 +86,6 @@ BEGIN
         );
     END IF;
 
-
-    -- Report heading
     DBMS_OUTPUT.PUT_LINE(
         RPAD('=', 90, '=')
     );
@@ -95,10 +106,28 @@ BEGIN
     );
 
 
-    -- Outer cursor: voucher summary
     FOR v IN c_vouchers LOOP
 
         v_found := TRUE;
+
+
+        -- Count how many vouchers are displayed
+        v_total_vouchers :=
+            v_total_vouchers + 1;
+
+
+        -- Add this voucher's values to the report totals
+        v_total_uses :=
+            v_total_uses + v.OrdersUsed;
+
+        v_total_gross :=
+            v_total_gross + NVL(v.GrossSales, 0);
+
+        v_total_discount :=
+            v_total_discount + NVL(v.DiscountGiven, 0);
+
+        v_total_net_sales :=
+            v_total_net_sales + NVL(v.NetSales, 0);
 
 
         DBMS_OUTPUT.PUT_LINE(
@@ -110,7 +139,6 @@ BEGIN
         );
 
 
-        -- FN_FORMAT_RM is used here for all monetary values
         DBMS_OUTPUT.PUT_LINE(
             'Overall Uses: ' ||
             v.OrdersUsed ||
@@ -144,7 +172,6 @@ BEGIN
         );
 
 
-        -- Inner cursor: branch performance for current voucher
         FOR b IN c_branches(v.VoucherID) LOOP
 
             DBMS_OUTPUT.PUT_LINE(
@@ -175,21 +202,68 @@ BEGIN
 
     END LOOP;
 
+    IF v_found THEN
 
-    IF NOT v_found THEN
+        DBMS_OUTPUT.PUT_LINE(
+            CHR(10) ||
+            RPAD('=', 90, '=')
+        );
+
+        DBMS_OUTPUT.PUT_LINE(
+            'OVERALL REPORT SUMMARY'
+        );
+
+        DBMS_OUTPUT.PUT_LINE(
+            RPAD('-', 90, '-')
+        );
+
+
+        DBMS_OUTPUT.PUT_LINE(
+            'Total Vouchers Displayed : ' ||
+            v_total_vouchers
+        );
+
+
+        DBMS_OUTPUT.PUT_LINE(
+            'Total Voucher Uses       : ' ||
+            v_total_uses
+        );
+
+
+        DBMS_OUTPUT.PUT_LINE(
+            'Total Gross Sales        : ' ||
+            FN_FORMAT_RM(v_total_gross)
+        );
+
+
+        DBMS_OUTPUT.PUT_LINE(
+            'Total Discount Given     : ' ||
+            FN_FORMAT_RM(v_total_discount)
+        );
+
+
+        DBMS_OUTPUT.PUT_LINE(
+            'Total Net Sales          : ' ||
+            FN_FORMAT_RM(v_total_net_sales)
+        );
+
+
+        DBMS_OUTPUT.PUT_LINE(
+            RPAD('=', 90, '=')
+        );
+
+    ELSE
+
         DBMS_OUTPUT.PUT_LINE(
             'No voucher usage found for this period.'
         );
+
     END IF;
-
-
-    DBMS_OUTPUT.PUT_LINE(
-        CHR(10) ||
-        RPAD('=', 90, '=')
-    );
 
 END;
 /
+
+SHOW ERRORS PROCEDURE PR_RPT_VOUCHER_PERFORMANCE;
 
 
 -- =================================================================

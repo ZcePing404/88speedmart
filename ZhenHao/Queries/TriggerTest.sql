@@ -179,33 +179,98 @@ ROLLBACK TO before_order_item_trigger_test;
 SET SERVEROUTPUT ON;
 
 DECLARE
-    v_old_subtotal Orders.SubtotalAmount%TYPE;
-    v_old_grand    Orders.GrandTotal%TYPE;
-    v_new_subtotal Orders.SubtotalAmount%TYPE;
-    v_new_grand    Orders.GrandTotal%TYPE;
+    v_item_id Items.ItemID%TYPE;
+
+    v_original_subtotal  Orders.SubtotalAmount%TYPE;
+    v_original_subsidy   Orders.MyKasihSubsidyTotal%TYPE;
+    v_original_grand     Orders.GrandTotal%TYPE;
+
+    v_insert_subtotal    Orders.SubtotalAmount%TYPE;
+    v_insert_subsidy     Orders.MyKasihSubsidyTotal%TYPE;
+    v_insert_grand       Orders.GrandTotal%TYPE;
+
+    v_update_subtotal    Orders.SubtotalAmount%TYPE;
+    v_update_subsidy     Orders.MyKasihSubsidyTotal%TYPE;
+    v_update_grand       Orders.GrandTotal%TYPE;
+
+    v_delete_subtotal    Orders.SubtotalAmount%TYPE;
+    v_delete_subsidy     Orders.MyKasihSubsidyTotal%TYPE;
+    v_delete_grand       Orders.GrandTotal%TYPE;
+
 BEGIN
     SAVEPOINT before_trigger_test;
 
+    SELECT ItemID
+    INTO v_item_id
+    FROM Items i
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM Ordered_Items oi
+        WHERE oi.OrderID = 'O00001'
+          AND oi.ItemID = i.ItemID
+    )
+    AND ROWNUM = 1;
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Test Item ID : ' || v_item_id
+    );
+
     SELECT
         SubtotalAmount,
+        MyKasihSubsidyTotal,
         GrandTotal
     INTO
-        v_old_subtotal,
-        v_old_grand
+        v_original_subtotal,
+        v_original_subsidy,
+        v_original_grand
     FROM Orders
     WHERE OrderID = 'O00001';
 
-    DBMS_OUTPUT.PUT_LINE('BEFORE INSERT');
+
+    DBMS_OUTPUT.PUT_LINE('');
     DBMS_OUTPUT.PUT_LINE(
-        'Subtotal    : RM ' ||
-        TO_CHAR(v_old_subtotal, 'FM999G999G990D00')
+        '============================================================'
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        'ORIGINAL ORDER TOTALS'
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        '============================================================'
     );
 
     DBMS_OUTPUT.PUT_LINE(
-        'Grand Total : RM ' ||
-        TO_CHAR(v_old_grand, 'FM999G999G990D00')
+        'Subtotal       : RM ' ||
+        TO_CHAR(
+            v_original_subtotal,
+            'FM999G999G990D00'
+        )
     );
 
+    DBMS_OUTPUT.PUT_LINE(
+        'MyKasih Subsidy: RM ' ||
+        TO_CHAR(
+            v_original_subsidy,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Grand Total    : RM ' ||
+        TO_CHAR(
+            v_original_grand,
+            'FM999G999G990D00'
+        )
+    );
+
+
+    -- =========================================================
+    -- TEST 1: INSERT
+    --
+    -- Quantity    = 2
+    -- Unit Price  = RM10
+    -- Subsidy     = RM0
+    -- Line Total  = RM20
+    -- =========================================================
     INSERT INTO Ordered_Items (
         OrderID,
         ItemID,
@@ -216,48 +281,282 @@ BEGIN
     )
     VALUES (
         'O00001',
-        'I0050',
+        v_item_id,
         2,
         10,
         0,
         20
     );
 
+
     SELECT
         SubtotalAmount,
+        MyKasihSubsidyTotal,
         GrandTotal
     INTO
-        v_new_subtotal,
-        v_new_grand
+        v_insert_subtotal,
+        v_insert_subsidy,
+        v_insert_grand
     FROM Orders
     WHERE OrderID = 'O00001';
 
-    DBMS_OUTPUT.PUT_LINE('');
-    DBMS_OUTPUT.PUT_LINE('AFTER INSERT');
-    DBMS_OUTPUT.PUT_LINE(
-        'Subtotal    : RM ' ||
-        TO_CHAR(v_new_subtotal, 'FM999G999G990D00')
-    );
-
-    DBMS_OUTPUT.PUT_LINE(
-        'Grand Total : RM ' ||
-        TO_CHAR(v_new_grand, 'FM999G999G990D00')
-    );
 
     DBMS_OUTPUT.PUT_LINE('');
     DBMS_OUTPUT.PUT_LINE(
-        'Subtotal increased by: RM ' ||
+        '============================================================'
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        'TEST 1 - AFTER INSERT'
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        '============================================================'
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Inserted: 2 x RM10.00, Subsidy RM0.00, LineTotal RM20.00'
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Subtotal       : RM ' ||
         TO_CHAR(
-            v_new_subtotal - v_old_subtotal,
+            v_insert_subtotal,
             'FM999G999G990D00'
         )
     );
 
+    DBMS_OUTPUT.PUT_LINE(
+        'MyKasih Subsidy: RM ' ||
+        TO_CHAR(
+            v_insert_subsidy,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Grand Total    : RM ' ||
+        TO_CHAR(
+            v_insert_grand,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Subtotal Change: RM ' ||
+        TO_CHAR(
+            v_insert_subtotal - v_original_subtotal,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Grand Change   : RM ' ||
+        TO_CHAR(
+            v_insert_grand - v_original_grand,
+            'FM999G999G990D00'
+        )
+    );
+
+
+    -- =========================================================
+    -- TEST 2: UPDATE
+    --
+    -- OLD:
+    -- 2 x RM10 = RM20
+    -- Subsidy  = RM0
+    -- LineTotal = RM20
+    --
+    -- NEW:
+    -- 3 x RM12 = RM36
+    -- Subsidy  = RM2
+    -- LineTotal = RM34
+    --
+    -- Trigger should:
+    -- Subtotal: -20 + 36 = +16
+    -- Subsidy : -0  + 2  = +2
+    -- Grand   : -20 + 34 = +14
+    -- =========================================================
+    UPDATE Ordered_Items
+    SET
+        Quantity = 3,
+        UnitPrice = 12,
+        MyKasihSubsidyAmount = 0,
+        LineTotal = 36
+    WHERE OrderID = 'O00001'
+      AND ItemID = v_item_id;
+
+
+    SELECT
+        SubtotalAmount,
+        MyKasihSubsidyTotal,
+        GrandTotal
+    INTO
+        v_update_subtotal,
+        v_update_subsidy,
+        v_update_grand
+    FROM Orders
+    WHERE OrderID = 'O00001';
+
+
+    DBMS_OUTPUT.PUT_LINE('');
+    DBMS_OUTPUT.PUT_LINE(
+        '============================================================'
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        'TEST 2 - AFTER UPDATE'
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        '============================================================'
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Updated to: 3 x RM12.00, Subsidy RM2.00, LineTotal RM34.00'
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Subtotal       : RM ' ||
+        TO_CHAR(
+            v_update_subtotal,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'MyKasih Subsidy: RM ' ||
+        TO_CHAR(
+            v_update_subsidy,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Grand Total    : RM ' ||
+        TO_CHAR(
+            v_update_grand,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Subtotal change from INSERT state: RM ' ||
+        TO_CHAR(
+            v_update_subtotal - v_insert_subtotal,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Subsidy change from INSERT state : RM ' ||
+        TO_CHAR(
+            v_update_subsidy - v_insert_subsidy,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Grand change from INSERT state   : RM ' ||
+        TO_CHAR(
+            v_update_grand - v_insert_grand,
+            'FM999G999G990D00'
+        )
+    );
+
+
+    -- =========================================================
+    -- TEST 3: DELETE
+    --
+    -- Removing the test item should remove its entire
+    -- contribution and restore the original totals.
+    -- =========================================================
+    DELETE FROM Ordered_Items
+    WHERE OrderID = 'O00001'
+      AND ItemID = v_item_id;
+
+
+    SELECT
+        SubtotalAmount,
+        MyKasihSubsidyTotal,
+        GrandTotal
+    INTO
+        v_delete_subtotal,
+        v_delete_subsidy,
+        v_delete_grand
+    FROM Orders
+    WHERE OrderID = 'O00001';
+
+
+    DBMS_OUTPUT.PUT_LINE('');
+    DBMS_OUTPUT.PUT_LINE(
+        '============================================================'
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        'TEST 3 - AFTER DELETE'
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        '============================================================'
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Subtotal       : RM ' ||
+        TO_CHAR(
+            v_delete_subtotal,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'MyKasih Subsidy: RM ' ||
+        TO_CHAR(
+            v_delete_subsidy,
+            'FM999G999G990D00'
+        )
+    );
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Grand Total    : RM ' ||
+        TO_CHAR(
+            v_delete_grand,
+            'FM999G999G990D00'
+        )
+    );
+
+
+    -- =========================================================
+    -- Check whether DELETE returned everything to original state
+    -- =========================================================
+    DBMS_OUTPUT.PUT_LINE('');
+
+    IF NVL(v_delete_subtotal, 0)
+            = NVL(v_original_subtotal, 0)
+       AND
+       NVL(v_delete_subsidy, 0)
+            = NVL(v_original_subsidy, 0)
+       AND
+       NVL(v_delete_grand, 0)
+            = NVL(v_original_grand, 0)
+    THEN
+
+        DBMS_OUTPUT.PUT_LINE(
+            'TEST PASSED: Order totals returned to their original values.'
+        );
+
+    ELSE
+
+        DBMS_OUTPUT.PUT_LINE(
+            'TEST FAILED: Order totals did not return to original values.'
+        );
+
+    END IF;
+
+
+    -- =========================================================
+    -- Restore database
+    -- =========================================================
     ROLLBACK TO before_trigger_test;
 
     DBMS_OUTPUT.PUT_LINE('');
     DBMS_OUTPUT.PUT_LINE(
-        'Test completed and all changes rolled back.'
+        'All test changes have been rolled back.'
     );
+
 END;
 /
